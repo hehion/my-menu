@@ -21,11 +21,9 @@
 .hh-menu-tip {
   position: fixed;
   pointer-events: none;
-  font-size: 2.2vmin;
-  letter-spacing: 0.1em;
-  color: #f0ede8;
-  background: rgba(28,28,26,0.88);
-  border: 1px solid rgba(200,196,188,0.2);
+  color: #eeeeee;
+  background: rgba(28,28,28,0.88);
+  border: 1px solid rgba(196,196,196,0.2);
   padding: 0.6vmin 1.5vmin;
   border-radius: 4px;
   opacity: 0;
@@ -43,29 +41,28 @@
   border-radius:12px; padding:0; text-align:center;
   box-shadow:0 4px 15px rgba(0,0,0,0.05);
   z-index:9999; width:fit-content; min-width:140px;
-  overflow:hidden; line-height:1.4;
-}
+  overflow:hidden; }
 /* 모바일에서 카드 크기 조정 */
 @media (max-width: 768px) {
   .hh-contact-card { bottom: 15px; right: 15px; transform: scale(0.9); transform-origin: bottom right; }
 }
 
 .hh-identity { padding:15px 15px 8px 15px; }
-.hh-name { display:block; font-size:2.2vmin; font-weight:900; color:#000; text-decoration:none; margin-bottom:2px; transition:transform 0.3s ease-in-out; }
+.hh-name { display:block; color:#000; text-decoration:none; margin-bottom:2px; transition:transform 0.3s ease-in-out; }
 .hh-name:hover { transform:scale(1.1) translateY(-3px); }
-.hh-email { font-size:1.8vmin; color:#666; }
-.hh-social-links { font-size:1.5vmin; display:flex; justify-content:center; align-items:center; gap:5px; padding:0 15px 12px 15px; flex-wrap:wrap; }
+.hh-email { color:#666; }
+.hh-social-links { display:flex; justify-content:center; align-items:center; gap:5px; padding:0 15px 12px 15px; flex-wrap:wrap; }
 .hh-social-links img { height:auto; object-fit:contain; transition:all 0.2s ease; filter:grayscale(100%); opacity:0.7; }
 .hh-social-links img.icon-lg-adj { width:3.1vmin; }
 .hh-social-links img.icon-default { width:2.7vmin; }
 .hh-social-links img.icon-sm-adj { width:2.4vmin; }
 .hh-social-links a:hover img { transform:scale(1.3); filter:grayscale(0%); opacity:1; }
-.hh-business { font-size:1.5vmin; color:#555; padding:10px 15px; border-top:1px solid rgba(0,0,0,0.08); }
-.hh-business a { font-size:1.5vmin; color:#2288bb; text-decoration:none; font-weight:bold; }
+.hh-business { color:#555; padding:10px 15px; border-top:1px solid rgba(0,0,0,0.08); }
+.hh-business a { color:#555555; text-decoration:none; }
 .divider { margin:0 5px; color:#ccc; }
-.hh-brand-name { margin-top:4px; font-size:1.5vmin; color:#999; }
-.hh-integrated-top { background-color:rgba(34,34,34,0.5); color:#fff; font-size:2.0vmin; font-weight:bold; padding:10px 0; cursor:pointer; transition:all 0.3s ease; user-select:none; }
-.hh-integrated-top:hover { background-color:rgba(0,0,0,0.75); letter-spacing:1px; }
+.hh-brand-name { margin-top:4px; color:#999; }
+.hh-integrated-top { background-color:rgba(34,34,34,0.5); color:#fff; padding:10px 0; cursor:pointer; transition:all 0.3s ease; user-select:none; }
+.hh-integrated-top:hover { background-color:rgba(0,0,0,0.75); }
 
 /* 헤더 숨기기 및 본문 여백 강제 확보 */
 .title, h1.title, .header-outer, #header-outer, #header, .header, .header-inner, #header-inner { display:none !important; }
@@ -73,8 +70,8 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 
 /* ── Pill 네비바 ── */
 @keyframes hhStarFloat {
-  0%, 100% { transform: translateY(0); box-shadow: 0 0 10px 2px rgba(200,188,140,0.3), inset 0 0 8px rgba(200,188,140,0.2); }
-  50% { transform: translateY(var(--float-y)); box-shadow: 0 0 20px 6px rgba(200,188,140,0.5), inset 0 0 12px rgba(200,188,140,0.4); }
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 10px 2px rgba(187,187,187,0.3), inset 0 0 8px rgba(187,187,187,0.2); }
+  50% { transform: translateY(var(--float-y)); box-shadow: 0 0 20px 6px rgba(187,187,187,0.5), inset 0 0 12px rgba(187,187,187,0.4); }
 }
 
 #hhPillNav {
@@ -105,9 +102,10 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 }
 
 .hh-pill-sep {
+  margin-inline: clamp(6px, 1.4vmin, 18px);
   width: 1px;
   height: 14px;
-  background: rgba(200,188,140,0.15);
+  background: rgba(187,187,187,0.15);
   flex-shrink: 0;
 }
 
@@ -126,64 +124,118 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
   min-width: 38px;
   min-height: 38px;
   border-radius: 50%;
-  background: rgba(45, 42, 35, 0.95);
-  border: 1px solid rgba(200, 188, 140, 0.3);
+  background: rgba(42,42,42, 0.95);
+  border: 1px solid rgba(187,187,187, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   animation: hhStarFloat var(--float-dur) ease-in-out infinite;
-  color: rgba(224, 218, 200, 0.8);
-  font-size: 2.5vmin;
-  letter-spacing: 0.05em;
-  font-weight: bold;
-}
+  color: rgba(218,218,218, 0.8);
+  }
 
 .hh-star-node:hover {
-  background: rgba(60, 55, 45, 1);
-  color: #fff8ee;
+  background: rgba(55,55,55, 1);
+  color: #ffffff;
   transform: scale(1.1) !important;
-  box-shadow: 0 0 25px 8px rgba(200, 188, 140, 0.6) !important;
+  box-shadow: 0 0 25px 8px rgba(187,187,187, 0.6) !important;
 }
 
 .hh-star-node.active {
-  background: rgba(200, 188, 140, 0.25);
-  border-color: #fff8ee;
-  color: #fff8ee;
-  box-shadow: 0 0 20px 6px rgba(255, 245, 200, 0.5) !important;
+  background: rgba(187,187,187, 0.25);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 20px 6px rgba(244,244,244, 0.5) !important;
 }
 
 .hh-pill-feel-btn { 
-  font-style: italic; 
-  color: rgba(180,160,210,0.75); 
+  color: rgba(168,168,168,0.75); 
 }
 .hh-pill-feel-btn.active { 
-  color: rgba(220,200,255,1.0); 
-  border-color: rgba(200,180,255,0.6);
+  color: rgba(208,208,208,1.0); 
+  border-color: rgba(190,190,190,0.6);
 }
+/* Original text sizes; all other typography follows the blog. */
+.hh-menu-tip { font-size:2.2vmin; }
+.hh-name { font-size:2.2vmin; }
+.hh-email { font-size:1.8vmin; }
+.hh-social-links { font-size:1.5vmin; }
+.hh-business { font-size:1.5vmin; }
+.hh-business a { font-size:1.5vmin; }
+.hh-brand-name { font-size:1.5vmin; }
+.hh-integrated-top { font-size:2.0vmin; }
+.hh-star-node { font-size:2.5vmin; }
+@media (max-width: 768px) { .hh-pill-sep { margin-inline: clamp(2px, .8vmin, 5px); } }
+/* The six menu stars form one constellation. */
+#hhPillNav { height:max(54px,7.5vmin); }
+#hhPillNav .hh-pill-sep { background:transparent; }
+#hhPillNav .hh-star-node { z-index:1; top:var(--nav-offset,0px); font-size:var(--pill-font-size,2.5vmin); }
+#hhPillNav [data-group="1"] { --nav-offset:-9px; }
+#hhPillNav [data-group="3"] { --nav-offset:8px; }
+#hhPillMenuBtn { --nav-offset:-5px; }
+#hhPillNav [data-group="0"] { --nav-offset:10px; }
+#hhPillNav [data-group="2"] { --nav-offset:-8px; }
+#hhPillFeelBtn { --nav-offset:3px; }
+#hhPillConstellation {
+  position:absolute; inset:0; width:100%; height:100%;
+  overflow:visible; pointer-events:none; z-index:0;
+}
+@media (max-width:768px) {
+  #hhPillNav [data-group="1"] { --nav-offset:-5px; }
+  #hhPillNav [data-group="3"] { --nav-offset:5px; }
+  #hhPillMenuBtn { --nav-offset:-3px; }
+  #hhPillNav [data-group="0"] { --nav-offset:5px; }
+  #hhPillNav [data-group="2"] { --nav-offset:-5px; }
+  #hhPillFeelBtn { --nav-offset:2px; }
+}
+/* Minimal monochrome contact card: collapsed by default, expands upward. */
+.hh-contact-card {
+  background:rgba(248,248,248,0.45); border:0; backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  border-radius:0; box-shadow:none; min-width:145px; width:max-content;
+  max-width:calc(100vw - 30px); overflow:visible; color:#111;
+}
+.hh-contact-card .hh-identity { padding:12px 16px; }
+.hh-contact-card .hh-name { margin:0; text-decoration:none; }
+.hh-contact-details { border-top:1px solid #ddd; text-align:center; }
+.hh-contact-details summary { position:relative; display:block; cursor:pointer; list-style:none; min-height:38px; padding:0 15px; }
+.hh-contact-details summary::-webkit-details-marker { display:none; }
+.hh-contact-details summary::before, .hh-contact-details summary::after { content:''; position:absolute; left:50%; top:50%; width:12px; height:3px; background:#111; transform:translate(-50%,-50%); }
+.hh-contact-details summary::before { transform:translate(-50%,-50%) rotate(90deg); }
+.hh-contact-details[open] summary::before { display:none; }
+.hh-contact-details[open] summary::after { width:12px; height:3px; }
+.hh-contact-details summary:hover, .hh-contact-card .hh-integrated-top:hover { background:rgba(0,0,0,.08); }
+.hh-contact-content { padding:12px 10px; max-height:55vh; overflow:auto; }
+.hh-contact-content .hh-email { display:block; color:#111; text-decoration:none; padding:0 4px 12px; }
+.hh-contact-content .hh-contact-divider { border-top:1px solid #ddd; margin:9px 4px; }
+.hh-contact-content .hh-social-links { padding:2px 8px !important; gap:8px; }
+.hh-contact-content a { color:#292929; text-decoration:none; }
+.hh-contact-content a:hover { text-decoration:underline; }
+.hh-contact-content .hh-business { border:0; padding:4px 8px; }
+.hh-contact-card .hh-integrated-top {
+  border:0; border-top:1px solid #ddd; width:100%; display:block;
+  background:transparent; color:#111; padding:9px 15px; cursor:pointer; font-family:inherit;
+}
+@media (max-width:768px) { .hh-contact-card { max-width:calc(100vw - 30px); transform:none; } }
 </style>
 
 <canvas id="hhMenuCanvas"></canvas>
 <div class="hh-menu-tip" id="hhMenuTip"></div>
 
 <div id="hhPillNav">
+  <div class="hh-pill-item hh-star-node" data-group="1" style="--float-y: 3px; --float-dur: 3.5s;">ARCH</div>
+  <div class="hh-pill-item hh-star-node" data-group="3" style="--float-y: 2px; --float-dur: 3.2s;">WAY</div>
+  <div class="hh-pill-sep"></div>
   <div class="hh-pill-item hh-star-node" id="hhPillMenuBtn" style="--float-y: -2px; --float-dur: 2.5s;">ALL</div>
   <div class="hh-pill-sep"></div>
-  
   <div class="hh-pill-item hh-star-node" data-group="0" style="--float-y: -4px; --float-dur: 3s;">HH</div>
-  <div class="hh-pill-item hh-star-node" data-group="1" style="--float-y: 3px; --float-dur: 3.5s;">ARCH</div>
   <div class="hh-pill-item hh-star-node" data-group="2" style="--float-y: -5px; --float-dur: 4s;">LIFE</div>
-  <div class="hh-pill-item hh-star-node" data-group="3" style="--float-y: 2px; --float-dur: 3.2s;">WAY</div>
-  
-  <div class="hh-pill-sep"></div>
   <div class="hh-pill-item hh-star-node hh-pill-feel-btn" id="hhPillFeelBtn" style="--float-y: 4px; --float-dur: 2.8s;">RAW</div>
 </div>
 
 <div class="hh-contact-card">
   <div class="hh-identity">
-    <a href="https://hhcenter.blogspot.com/p/hh.html" class="hh-name">HH입니다</a>
-    <span class="hh-email">hehion@gmail.com</span>
+    <a href="https://hhcenter.blogspot.com/p/hh.html" class="hh-name">HeHion · HHHa</a>
   </div>
-  <div class="hh-social-links" style="padding-bottom:5px ;padding-top:12px ;border-top:1px solid rgba(0,0,0,0.08); ">
+  <details class='hh-contact-details'><summary aria-label='Contact'></summary><div class='hh-contact-content'><a class='hh-email' href='mailto:hehion@gmail.com'>hehion@gmail.com</a><div class='hh-contact-divider' aria-hidden='true'></div><div class='hh-social-links'>
     <a href="https://youtube.com/@hehion" target="_blank">youtube</a>
     <a href="https://www.tiktok.com/@hehion" target="_blank">tiktok</a>
   </div>
@@ -197,14 +249,14 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     <a href="https://brunch.co.kr/@hehion" target="_blank">brunch</a>
     <a href="https://hhcenter.blogspot.com/p/blog-page_13.html">kakao</a>
   </div>
-  <div class="hh-business">
+  <div class='hh-contact-divider' aria-hidden='true'></div><div class='hh-business'>
     <a href="https://kmong.com/@에치에치" target="_blank">kmong</a>
     <a href="https://soomgo.com/search/pro?sort=review_count&can_reserve=false&q=%ec%97%90%ec%b9%98%ec%97%90%ec%b9%98&is_promotion_target=false" target="_blank">soomgo</a>
     <span class="divider">|</span>
     <a href="https://smartstore.naver.com/hehion" target="_blank">store</a>
     <div class="hh-brand-name">"에치에치"</div>
   </div>
-  <div class="hh-integrated-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ TOP</div>
+  </div></details><button type='button' class='hh-integrated-top' onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ TOP</button>
 </div>
 
 <script>
@@ -268,14 +320,14 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       { label: '잇다Flow',             url: 'https://hhflowmap.blogspot.com' },
       { label: 'Learn!Run!',       url: 'https://hhlearnrun.blogspot.com' },
       { label: 'Alone/Together',   url: 'https://hhaloneortogether.blogspot.com' },
+      { label: 'AI',               url: 'https://hh-ai.blogspot.com' },
     ]},
-    { name: '', hidden: true, cx: zHIDN.cx, cy: zHIDN.cy, sx: zHIDN.sx, sy: zHIDN.sy, nodes: [
+    { name: 'RAW', hidden: true, cx: zHIDN.cx, cy: zHIDN.cy, sx: zHIDN.sx, sy: zHIDN.sy, nodes: [
       { label: "preyer",         url: 'https://hhprayer.blogspot.com' },
       { label: "today",         url: 'https://hhtoday.blogspot.com' },
       { label: "yesterday",     url: 'https://hhyesterday.blogspot.com/p/20130728.html' },
       { label: "tomorrow",      url: 'https://hhtomorrow.blogspot.com' },
       { label: "\u2605",        url: 'https://hhfavorite.blogspot.com' },
-      { label: "AI",        url: 'https://hh-ai.blogspot.com' },
       { label: "test0",        url: 'https://hh-test0.blogspot.com' },
     ]},
   ];
@@ -356,6 +408,102 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       buildLabels();
     }
 
+    // Place the nearest readable label, measuring the gap to its edge rather than its centre.
+    function connectPillStars() {
+      var nav = document.getElementById('hhPillNav');
+      if (!nav || document.getElementById('hhPillConstellation')) return;
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns,'svg');
+      svg.id='hhPillConstellation';
+      svg.setAttribute('aria-hidden','true');
+      var line=document.createElementNS(ns,'polyline');
+      line.setAttribute('fill','none');
+      line.setAttribute('stroke','rgba(155,155,155,0.78)');
+      line.setAttribute('stroke-width','1.2');
+      line.setAttribute('stroke-linejoin','round');
+      svg.appendChild(line);
+      nav.insertBefore(svg,nav.firstChild);
+      // One shared maximum font size that fits every label inside its circle.
+      function fitPillText() {
+        var nodes=Array.from(nav.querySelectorAll('.hh-star-node'));
+        if (!nodes.length) return;
+        var measure=document.createElement('canvas').getContext('2d');
+        if (!measure) return;
+        var minDiameter=Math.min.apply(null,nodes.map(function(node){return Math.min(node.clientWidth,node.clientHeight);}));
+        var lo=1, hi=minDiameter;
+        for(var i=0;i<15;i++){
+          var mid=(lo+hi)/2;
+          var fits=nodes.every(function(node){
+            var style=window.getComputedStyle(node);
+            measure.font=style.fontStyle+' '+style.fontWeight+' '+mid+'px '+style.fontFamily;
+            var metrics=measure.measureText(node.textContent.trim());
+            var w=Math.max(metrics.width,(metrics.actualBoundingBoxLeft||0)+(metrics.actualBoundingBoxRight||0));
+            var h=Math.max(mid*0.9,(metrics.actualBoundingBoxAscent||0)+(metrics.actualBoundingBoxDescent||0));
+            var r=Math.min(node.clientWidth,node.clientHeight)/2-Math.max(1,minDiameter*0.018);
+            return Math.hypot(w/2,h/2)<=r;
+          });
+          if(fits)lo=mid;else hi=mid;
+        }
+        nav.style.setProperty('--pill-font-size',Math.floor(lo*10)/10+'px');
+      }
+      fitPillText();
+      window.addEventListener('resize',fitPillText);
+      if(document.fonts && document.fonts.ready)document.fonts.ready.then(fitPillText);
+      function update() {
+        if (!nav.isConnected) return;
+        var origin=nav.getBoundingClientRect();
+        var stars=nav.querySelectorAll('.hh-star-node');
+        line.setAttribute('points',Array.from(stars,function(star){
+          var r=star.getBoundingClientRect();
+          return (r.left+r.width/2-origin.left)+','+(r.top+r.height/2-origin.top);
+        }).join(' '));
+        requestAnimationFrame(update);
+      }
+      update();
+    }
+    function placeStarLabels(items, vw, vh, top) {
+      var placed = [], result = [];
+      var angles = [0,30,-30,60,-60,90,-90,120,-120,150,-150,180];
+      var gaps = [6,10,14,20,28,38,50,64];
+      function clamp(n, lo, hi) { return Math.min(Math.max(n,lo),Math.max(lo,hi)); }
+      function overlap(a,b) {
+        var x = Math.max(0,Math.min(a.x+a.w+3,b.x+b.w+3)-Math.max(a.x-3,b.x-3));
+        var y = Math.max(0,Math.min(a.y+a.h+2,b.y+b.h+2)-Math.max(a.y-2,b.y-2));
+        return x*y;
+      }
+      function gap(px,py,b) {
+        return Math.hypot(Math.max(b.x-px,0,px-(b.x+b.w)),Math.max(b.y-py,0,py-(b.y+b.h)));
+      }
+      var ordered = items.slice().sort(function(a,b){return Number(a.p.hidden)-Number(b.p.hidden) || b.w-a.w;});
+      ordered.forEach(function(item) {
+        var p=item.p, w=Math.min(item.w,vw-8), h=item.h;
+        var px=p.rx*vw, py=p.ry*vh;
+        var g=GROUPS[p.group];
+        var direction=Math.atan2((p.ry-g.cy)*vh,(p.rx-g.cx)*vw);
+        var best=null, bestScore=Infinity;
+        gaps.forEach(function(d) {
+          angles.forEach(function(deg) {
+            var a=direction+deg*Math.PI/180, ux=Math.cos(a), uy=Math.sin(a);
+            var edge=Math.min((w/2)/Math.max(Math.abs(ux),0.0001),(h/2)/Math.max(Math.abs(uy),0.0001));
+            var x=clamp(px+ux*(edge+d),w/2+4,vw-w/2-4);
+            var y=clamp(py+uy*(edge+d),Math.min(top+h/2,vh-h/2-4),vh-h/2-4);
+            var box={x:x-w/2,y:y-h/2,w:w,h:h};
+            var actual=gap(px,py,box);
+            var collisions=placed.reduce(function(sum,prev){return sum+overlap(box,prev);},0);
+            // Keep labels from covering their own or neighbouring stars when possible.
+            var covered=items.reduce(function(sum,other){
+              var sx=other.p.rx*vw,sy=other.p.ry*vh;
+              return sum+Number(sx>=box.x-3&&sx<=box.x+w+3&&sy>=box.y-3&&sy<=box.y+h+3);
+            },0);
+            var score=collisions*5+covered*140+actual+Math.abs(deg)*0.035+(actual<4?180:0);
+            if(score<bestScore){bestScore=score;best={item:item,x:x,y:y,box:box};}
+          });
+        });
+        placed.push(best.box);
+        result.push(best);
+      });
+      return result;
+    }
     function buildLabels() {
       var old = document.getElementById('hhStarLabels');
       if (old) old.parentNode.removeChild(old);
@@ -365,7 +513,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       GROUPS.forEach(function(g, gi) {
         if (!g.name) return;
         var el = document.createElement('div');
-        el.style.cssText = 'position:absolute;font-size:3vmin;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top,color;font-weight:bold;';
+        el.style.cssText = 'position:absolute;font-size:2.7vmin;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top,color;';
         el.textContent = g.name;
         var anchorLeft = g.cx * 100;
         var anchorTop  = g.cy * 100;
@@ -386,16 +534,18 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
           el.style.left = (anchorLeft + ox) + '%';
           el.style.top  = (anchorTop  + oy) + '%';
           var hue = (hueBase + sec * 28) % 360;
-          var isDimmedGroup = (highlightGroup >= 0 && highlightGroup !== gi) || (highlightGroup === 4);
-          el.style.color = isDimmedGroup ? 'rgba(180,174,160,0.18)' : 'hsl(' + hue + ',85%,72%)';
-          el.style.opacity = isDimmedGroup ? '0.3' : '1';
+          var isDimmedGroup = (highlightGroup >= 0 && highlightGroup !== gi);
+          el.style.color = g.hidden ? '#2288bb' : (isDimmedGroup ? 'rgba(174,174,174,0.18)' : '#2288bb');
+          el.style.opacity = g.hidden ? '0.5' : (isDimmedGroup ? '0.3' : '1');
           requestAnimationFrame(animate);
         })(0);
       });
       var labelItems = [];
       pts.forEach(function(p, pi) {
-        var el = document.createElement('div');
-        el.style.cssText = 'position:absolute;font-size:2.7vmin;color:'+(p.hidden?'rgba(230,224,210,0.08)':'rgba(230,224,210,0.88)')+';white-space:nowrap;pointer-events:none;cursor:pointer;padding:0.2vmin 0.4vmin;transition:color .15s;user-select:none;line-height:1.5;letter-spacing:0.04em;background:none;';
+        var el = document.createElement('a');
+        el.href = p.url;
+        el.tabIndex = -1;
+        el.style.cssText = 'position:absolute;font-size:2.43vmin;color:'+(p.hidden?'rgba(224,224,224,0.08)':'rgba(224,224,224,0.88)')+';white-space:nowrap;pointer-events:none;cursor:pointer;text-decoration:none;padding:0.2vmin 0.4vmin;transition:color .15s;user-select:none;background:none;';
         el.textContent = p.label;
         el.style.left = (p.rx*100)+'%';
         el.style.top  = (p.ry*100)+'%';
@@ -406,83 +556,55 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
         p._idx = pi;
         el.addEventListener('mouseenter', function(){
           if (!isOpen) return;
-          el.style.color=p.hidden?'rgba(230,224,210,0.3)':'#ffffff';
+          el.style.color=p.hidden?'rgba(224,224,224,0.3)':'#ffffff';
           p._hovered = true;
         });
         el.addEventListener('mouseleave', function(){
           var dimmed = !!p._dimmed;
           if (highlightGroup === 4 && p.hidden) {
-              el.style.color = 'rgba(230,224,210,0.08)'; 
+              el.style.color = 'rgba(224,224,224,0.08)'; 
           } else {
-              el.style.color=p.hidden?'rgba(230,224,210,0.08)':(dimmed?'rgba(230,224,210,0.18)':'rgba(230,224,210,0.88)');
+              el.style.color=p.hidden?'rgba(224,224,224,0.08)':(dimmed?'rgba(224,224,224,0.18)':'rgba(224,224,224,0.88)');
           }
           p._hovered = false;
         });
         el.addEventListener('click', function(e){
-          if (!isOpen) return;
+          if (!isOpen) { e.preventDefault(); return; }
           e.stopPropagation();
           if (isTouchDevice) {
-            if (p._selectedByTouch) {
-              window.location.href = p.url;
-            } else {
+            if (!p._selectedByTouch) {
+              e.preventDefault();
               pts.forEach(function(op) {
                 if (op._selectedByTouch && op._labelEl) {
                   op._selectedByTouch = false;
-                  op._labelEl.style.color = op.hidden ? 'rgba(230,224,210,0.08)' : (op._dimmed ? 'rgba(230,224,210,0.18)' : 'rgba(230,224,210,0.88)');
-                  op._labelEl.style.fontWeight = '';
+                  op._labelEl.style.color = op.hidden ? 'rgba(224,224,224,0.08)' : (op._dimmed ? 'rgba(224,224,224,0.18)' : 'rgba(224,224,224,0.88)');
                 }
               });
               p._selectedByTouch = true;
               el.style.color = '#ffffff';
-              el.style.fontWeight = 'bold';
             }
-          } else {
-            window.location.href = p.url;
           }
         });
       });
       setTimeout(function() {
-        var placed = [];
         var vw = window.innerWidth, vh = window.innerHeight;
-        placed.push({x: 0, y: 0, w: vw, h: 95}); 
-
-        var tryAngles = [0,25,-25,50,-50,75,-75,100,-100,125,-125,150,-150,175,-175,180];
-        labelItems.forEach(function(item) {
-          var p = item.p, el = item.el;
-          var sw = el.offsetWidth || 70, sh = el.offsetHeight || 20;
-          var g = GROUPS[p.group];
-          var dx = p.rx - g.cx, dy = p.ry - g.cy;
-          var len = Math.sqrt(dx*dx+dy*dy) || 0.001;
-          var nx = dx/len, ny = dy/len;
-          var textBonus = Math.max(0, (p.label.length - 4) * 4);
-          var baseDist = Math.min(vw,vh)*0.04 + sw*0.1 + textBonus;
-          var bestX = -1, bestY = -1;
-          for (var ai = 0; ai < tryAngles.length; ai++) {
-            var rad = tryAngles[ai]*Math.PI/180;
-            var c = Math.cos(rad), s = Math.sin(rad);
-            var rx2 = nx*c - ny*s, ry2 = nx*s + ny*c;
-            for (var d = baseDist; d <= baseDist*5.0; d += sh*0.7) {
-              var cx2 = p.rx*vw + rx2*d, cy2 = p.ry*vh + ry2*d;
-              var bx = cx2-sw/2, by = cy2-sh/2;
-              if (bx<4||by<4||bx+sw>vw-4||by+sh>vh-4) continue;
-              var ok = true;
-              for (var k=0; k<placed.length; k++) {
-                var pb = placed[k];
-                if (bx<pb.x+pb.w+8 && bx+sw+8>pb.x && by<pb.y+pb.h+6 && by+sh+6>pb.y) { ok=false; break; }
-              }
-              if (ok) { bestX=cx2; bestY=cy2; placed.push({x:bx,y:by,w:sw,h:sh}); break; }
-            }
-            if (bestX>=0) break;
-          }
-          if (bestX<0) { bestX = p.rx*vw + nx*baseDist; bestY = p.ry*vh + ny*baseDist; }
-          el.style.left = bestX+'px'; el.style.top = bestY+'px'; el.style.transform = 'translate(-50%,-50%)';
+        var nav = document.getElementById('hhPillNav');
+        var top = nav ? Math.ceil(Math.max(nav.getBoundingClientRect().bottom, ...Array.from(nav.querySelectorAll('.hh-star-node'), function(star){return star.getBoundingClientRect().bottom;})) + 8) : 95;
+        var items = labelItems.map(function(item) {
+          return {p:item.p, el:item.el, w:item.el.offsetWidth || 70, h:item.el.offsetHeight || 20};
+        });
+        var positions = placeStarLabels(items, vw, vh, top);
+        positions.forEach(function(pos) {
+          pos.item.el.style.left = pos.x+'px';
+          pos.item.el.style.top = pos.y+'px';
+          pos.item.el.style.transform = 'translate(-50%,-50%)';
         });
       }, 50);
       document.body.appendChild(wrap);
       if (isOpen) {
         wrap.style.opacity = '1';
         wrap.style.pointerEvents = 'auto';
-        pts.forEach(p => { if(p._labelEl) p._labelEl.style.pointerEvents = 'auto'; });
+        pts.forEach(p => { if(p._labelEl) { p._labelEl.style.pointerEvents = 'auto'; p._labelEl.tabIndex = 0; } });
       }
     }
 
@@ -503,7 +625,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       }
       ctx.clearRect(0, 0, W, H);
       if (revealProgress === 0) return;
-      ctx.fillStyle = 'rgba(42,42,40,' + (revealProgress * 0.92) + ')';
+      ctx.fillStyle = 'rgba(42,42,42,' + (revealProgress * 0.92) + ')';
       ctx.fillRect(0, 0, W, H);
       var minD = 9999, nearIdx = -1;
       for (var i = 0; i < pts.length; i++) {
@@ -524,13 +646,13 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
           if (dd < 160) {
             var isDimmedLine = (!!pts[i]._dimmed || !!pts[j]._dimmed);
             var alpha = (1 - dd/160) * (isDimmedLine ? 0.08 : 0.65) * sp;
-            ctx.strokeStyle = 'rgba(225,219,205,' + alpha + ')';
+            ctx.strokeStyle = 'rgba(219,219,219,' + alpha + ')';
             ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }
         }
       }
       if (hoveredIdx >= 0) {
-        ctx.strokeStyle = 'rgba(200,196,188,0.35)';
+        ctx.strokeStyle = 'rgba(196,196,196,0.35)';
         ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(pts[hoveredIdx].x, pts[hoveredIdx].y); ctx.stroke();
       }
       for (var i = 0; i < pts.length; i++) {
@@ -546,17 +668,17 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
         radius *= sp;
         if (hover || selected) {
           var grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius*6);
-          grd.addColorStop(0, 'rgba(255,250,235,0.28)'); grd.addColorStop(1, 'rgba(255,250,235,0)');
+          grd.addColorStop(0, 'rgba(250,250,250,0.28)'); grd.addColorStop(1, 'rgba(250,250,250,0)');
           ctx.beginPath(); ctx.arc(p.x, p.y, radius*6, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
-          ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI*2); ctx.fillStyle = '#fff8ee'; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI*2); ctx.fillStyle = '#ffffff'; ctx.fill();
         } else if (feelHL) {
           var grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius*7);
-          grd.addColorStop(0, 'rgba(190,160,255,' + brightness*0.35 + ')'); grd.addColorStop(1, 'rgba(140,100,220,0)');
+          grd.addColorStop(0, 'rgba(173,173,173,' + brightness*0.35 + ')'); grd.addColorStop(1, 'rgba(117,117,117,0)');
           ctx.beginPath(); ctx.arc(p.x, p.y, radius*7, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
-          ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI*2); ctx.fillStyle = 'rgba(210,190,255,' + brightness + ')'; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI*2); ctx.fillStyle = 'rgba(199,199,199,' + brightness + ')'; ctx.fill();
         } else {
           var alpha1 = brightness*0.3*sp, alpha2 = brightness*sp;
-          var r1 = 230, g1 = 224, b1 = 210;
+          var r1 = 224, g1 = 224, b1 = 224;
           var grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius*3.5);
           grd.addColorStop(0, 'rgba('+r1+','+g1+','+b1+','+alpha1+')'); grd.addColorStop(1, 'rgba('+r1+','+g1+','+b1+',0)');
           ctx.beginPath(); ctx.arc(p.x, p.y, radius*3.5, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
@@ -569,19 +691,19 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       if (highlightGroup < 0) {
         pts.forEach(function(p) {
           p._dimmed = false; p._feelHighlight = false;
-          if (p._labelEl && !p._hovered) { p._labelEl.style.color = p.hidden ? 'rgba(230,224,210,0.08)' : 'rgba(230,224,210,0.88)'; }
+          if (p._labelEl && !p._hovered) { p._labelEl.style.color = p.hidden ? 'rgba(224,224,224,0.08)' : 'rgba(224,224,224,0.88)'; }
         });
       } else if (highlightGroup === 4) {
         pts.forEach(function(p) {
           p._dimmed = !p.hidden; p._feelHighlight = p.hidden;
           if (p._labelEl && !p._hovered) {
-            p._labelEl.style.color = p.hidden ? 'rgba(230,224,210,0.08)' : 'rgba(230,224,210,0.10)';
+            p._labelEl.style.color = p.hidden ? 'rgba(224,224,224,0.08)' : 'rgba(224,224,224,0.10)';
           }
         });
       } else {
         pts.forEach(function(p) {
           p._dimmed = (p.group !== highlightGroup); p._feelHighlight = false;
-          if (p._labelEl && !p._hovered) { p._labelEl.style.color = p.hidden ? 'rgba(230,224,210,0.04)' : (p._dimmed ? 'rgba(230,224,210,0.15)' : 'rgba(255,248,220,1.0)'); }
+          if (p._labelEl && !p._hovered) { p._labelEl.style.color = p.hidden ? 'rgba(224,224,224,0.04)' : (p._dimmed ? 'rgba(224,224,224,0.15)' : 'rgba(247,247,247,1.0)'); }
         });
       }
     }
@@ -598,7 +720,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       if (labelsEl) {
         labelsEl.style.opacity = '1';
         labelsEl.style.pointerEvents = 'auto';
-        pts.forEach(p => { if(p._labelEl) p._labelEl.style.pointerEvents = 'auto'; });
+        pts.forEach(p => { if(p._labelEl) { p._labelEl.style.pointerEvents = 'auto'; p._labelEl.tabIndex = 0; } });
       }
     }
 
@@ -609,11 +731,10 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
         if (p._selectedByTouch) {
           p._selectedByTouch = false;
           if (p._labelEl) {
-            p._labelEl.style.color = p.hidden ? 'rgba(230,224,210,0.08)' : (p._dimmed ? 'rgba(230,224,210,0.18)' : 'rgba(230,224,210,0.88)');
-            p._labelEl.style.fontWeight = '';
+            p._labelEl.style.color = p.hidden ? 'rgba(224,224,224,0.08)' : (p._dimmed ? 'rgba(224,224,224,0.18)' : 'rgba(224,224,224,0.88)');
           }
         }
-        if (p._labelEl) p._labelEl.style.pointerEvents = 'none';
+        if (p._labelEl) { p._labelEl.style.pointerEvents = 'none'; p._labelEl.tabIndex = -1; }
       });
       var labelsEl = document.getElementById('hhStarLabels');
       if (labelsEl) {
@@ -687,7 +808,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       });
     }
 
-    resize(); draw();
+    connectPillStars(); resize(); draw();
   }
   setTimeout(init, 0);
 })();
