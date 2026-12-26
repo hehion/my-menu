@@ -102,7 +102,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 }
 
 .hh-pill-sep {
-  margin-inline: clamp(6px, 1.4vmin, 18px);
+  margin-inline: calc(clamp(9px, 2.1vmin, 27px) + 1.25vmin + 0.25px);
   width: 1px;
   height: 14px;
   background: rgba(187,187,187,0.15);
@@ -164,7 +164,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 .hh-brand-name { font-size:1.5vmin; }
 .hh-integrated-top { font-size:2.0vmin; }
 .hh-star-node { font-size:2.5vmin; }
-@media (max-width: 768px) { .hh-pill-sep { margin-inline: clamp(2px, .8vmin, 5px); } }
+@media (max-width: 768px) { .hh-pill-sep { margin-inline: calc(clamp(3px, 1.2vmin, 7.5px) + 0.75vmin + 0.25px); } }
 /* The six menu stars form one constellation. */
 #hhPillNav { height:max(54px,7.5vmin); }
 #hhPillNav .hh-pill-sep { background:transparent; }
@@ -535,8 +535,8 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
           el.style.top  = (anchorTop  + oy) + '%';
           var hue = (hueBase + sec * 28) % 360;
           var isDimmedGroup = (highlightGroup >= 0 && highlightGroup !== gi);
-          el.style.color = g.hidden ? '#2288bb' : (isDimmedGroup ? 'rgba(174,174,174,0.18)' : '#2288bb');
-          el.style.opacity = g.hidden ? '0.5' : (isDimmedGroup ? '0.3' : '1');
+          el.style.color = isDimmedGroup ? 'rgba(174,174,174,0.18)' : '#2288bb';
+          el.style.opacity = isDimmedGroup ? '0.3' : (g.hidden ? '0.5' : '1');
           requestAnimationFrame(animate);
         })(0);
       });
@@ -571,19 +571,6 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
         el.addEventListener('click', function(e){
           if (!isOpen) { e.preventDefault(); return; }
           e.stopPropagation();
-          if (isTouchDevice) {
-            if (!p._selectedByTouch) {
-              e.preventDefault();
-              pts.forEach(function(op) {
-                if (op._selectedByTouch && op._labelEl) {
-                  op._selectedByTouch = false;
-                  op._labelEl.style.color = op.hidden ? 'rgba(224,224,224,0.08)' : (op._dimmed ? 'rgba(224,224,224,0.18)' : 'rgba(224,224,224,0.88)');
-                }
-              });
-              p._selectedByTouch = true;
-              el.style.color = '#ffffff';
-            }
-          }
         });
       });
       setTimeout(function() {
@@ -755,17 +742,20 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     }, { passive: true });
 
     canvas.addEventListener('click', function(e) {
+      if (isTouchDevice) {
+        if (!isOpen) return;
+        var nearest = -1, minDistance = 52;
+        pts.forEach(function(p, i) {
+          var distance = Math.hypot(p.x - e.clientX, p.y - e.clientY);
+          if (distance < minDistance) { minDistance = distance; nearest = i; }
+        });
+        if (nearest < 0) { closeMenu(); return; }
+        window.location.href = pts[nearest].url;
+        return;
+      }
       if (hoveredIdx < 0) { closeMenu(); return; }
       if (!isOpen) return;
-      if (isTouchDevice) {
-        if (selectedIdx === hoveredIdx) {
-          window.location.href = pts[hoveredIdx].url;
-        } else {
-          selectedIdx = hoveredIdx;
-        }
-      } else {
-        window.location.href = pts[hoveredIdx].url;
-      }
+      window.location.href = pts[hoveredIdx].url;
     });
 
     function updatePillActive(gi) {
