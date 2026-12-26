@@ -12,11 +12,11 @@
       <ul class="sitemap-group">
         <li><a href="https://hehion.blogspot.com" target="_blank">hehion</a></li>
         <li><a href="https://hhcenter.blogspot.com" target="_blank">hhcenter</a></li>
-        <li><a href="https://hhsell.blogspot.com" target="_blank">hhsell</a></li>
         <li><a href="https://hhscrap.blogspot.com" target="_blank">hhscrap</a></li>
       </ul>
       <div class="sitemap-spacer"></div>
       <ul class="sitemap-group">
+        <li><a href="https://hhharch.blogspot.com" target="_blank">hhharch</a></li>
         <li><a href="https://hharchdesign.blogspot.com" target="_blank">hharchdesign</a></li>
         <li><a href="https://hharchlesson.blogspot.com" target="_blank">hharchlesson</a></li>
         <li><a href="https://hharchstudy.blogspot.com" target="_blank">hharchstudy</a></li>
@@ -45,6 +45,8 @@
         <li><a href="https://hhaloneortogether.blogspot.com" target="_blank">hhaloneortogether</a></li>
         <li><a href="https://hhziz.blogspot.com" target="_blank">hhziz</a></li>
         <li><a href="https://hhflowmap.blogspot.com" target="_blank">hhflowmap</a></li>
+        <li><a href="https://hh-ai.blogspot.com" target="_blank">hh-ai</a></li>
+        <li><a href="https://hhsell.blogspot.com" target="_blank">hhsell</a></li>
       </ul>
       <div class="sitemap-spacer"></div>
       <ul class="sitemap-group">
@@ -53,7 +55,6 @@
         <li><a href="https://hhyesterday.blogspot.com" target="_blank">hhyesterday</a></li>
         <li><a href="https://hhtomorrow.blogspot.com" target="_blank">hhtomorrow</a></li>
         <li><a href="https://hhfavorite.blogspot.com" target="_blank">hhfavorite</a></li>
-        <li><a href="https://hh-ai.blogspot.com" target="_blank">hh-ai</a></li>
         <li><a href="https://hh-test0.blogspot.com" target="_blank">hh-test0</a></li>
       </ul>
     </div>
