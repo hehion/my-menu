@@ -150,3 +150,9 @@ input.contact-form-button-submit {
     padding: 0 15px !important;
     float: right !important;
 }
+
+.sidebar .widget.HTML hr {
+  border: 0;
+  border-top: 1px solid #dddddd;
+  height: 0;
+}
