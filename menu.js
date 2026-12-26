@@ -294,6 +294,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
       { label: 'scrap',            url: 'https://hhscrap.blogspot.com' },
     ]},
     { name: 'ARCH', cx: zARCH.cx, cy: zARCH.cy, sx: zARCH.sx, sy: zARCH.sy, nodes: [
+      { label: 'HHHarch',       url: 'https://hhharch.blogspot.com' },
       { label: 'archDesign',       url: 'https://hharchdesign.blogspot.com' },
       { label: 'archLesson',       url: 'https://hharchlesson.blogspot.com' },
       { label: 'archStudy',        url: 'https://hharchstudy.blogspot.com' },
