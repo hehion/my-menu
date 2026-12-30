@@ -20,6 +20,7 @@
         <li><a href="https://hharchdesign.blogspot.com" target="_blank">hharchdesign</a></li>
         <li><a href="https://hharchlesson.blogspot.com" target="_blank">hharchlesson</a></li>
         <li><a href="https://hharchstudy.blogspot.com" target="_blank">hharchstudy</a></li>
+        <li><a href="https://hharchelements.blogspot.com" target="_blank">hharchElements</a></li>
         <li><a href="https://hharchug.blogspot.com" target="_blank">hharchug</a></li>
         <li><a href="https://hhinnc.blogspot.com" target="_blank">hhinnc</a></li>
         <li><a href="https://hhincs.blogspot.com" target="_blank">hhincs</a></li>
