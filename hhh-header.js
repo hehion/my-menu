@@ -1,0 +1,121 @@
+/* HHH architects common header — deployment file: hhh-header.js
+   2027-01-01. Change the brand and NAV config here, not in individual blogs.
+   Existing personal menu.js and sitemap.js are intentionally not changed. */
+(function () {
+  "use strict";
+  const HHH_HOME = "https://hhharch.blogspot.com/";
+  const BRAND = { bold: "HHH a", light: "rchitects", subtitle: "에이치에이치에이치 건축사사무소" };
+  const NAV = [
+    ["WORK", HHH_HOME + "#hhh-work"],
+    ["RESEARCH", HHH_HOME + "#hhh-research"],
+    ["ABOUT", HHH_HOME + "#hhh-about"],
+    ["JOURNAL", HHH_HOME + "#Blog1"],
+    ["CONTACT", "mailto:hehion@gmail.com"],
+    ["HeHion", "https://hhcenter.blogspot.com/", "personal"]
+  ];
+  const SITES = new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs"]);
+  const site = location.hostname.toLowerCase().split(".")[0];
+  if (!SITES.has(site)) return;
+  const isMain = site === "hhharch";
+  const css = `
+    .hhh-shared-header,.hhh-shared-header *{box-sizing:border-box}
+    .hhh-shared-header{width:100%;min-height:86px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:0;border-bottom:1px solid #ddd;background:#fff;color:#171717;font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65}
+    .hhh-shared-header a{color:inherit;text-decoration:none}
+    .hhh-shared-header a:hover{text-decoration:underline}
+    .hhh-shared-header a:focus-visible{outline:2px solid #2469b2;outline-offset:4px}
+    .hhh-shared-brand{font-size:27px;font-weight:700;letter-spacing:-1.1px;white-space:nowrap}
+    .hhh-shared-brand .hhh-shared-a{letter-spacing:0}
+    .hhh-shared-brand .hhh-shared-light{font-weight:400;color:#888;letter-spacing:0}
+    .hhh-shared-brand small{display:block;color:#777;font-size:11px;font-weight:400;letter-spacing:.03em}
+    .hhh-shared-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.08em}
+    .hhh-shared-nav .hhh-shared-personal{border-left:1px solid #ddd;padding-left:15px;color:#777;font-weight:400;letter-spacing:0}
+    [data-hhh-header]{width:100%;max-width:1200px;margin:0 auto;padding:0 2%;box-sizing:border-box}
+    html.hhh-shared-external .header-outer{display:none!important}
+    html.hhh-shared-external #Blog1 #comments,html.hhh-shared-external #Blog1 #comments h4{font-family:Arial,"Malgun Gothic",sans-serif!important;color:#777!important;font-size:13px!important;font-weight:400!important}
+    html.hhh-shared-external #Blog1 #blog-pager{background:none!important;border:0!important;font-size:13px!important}
+    html.hhh-shared-external #Blog1 #blog-pager a,html.hhh-shared-external #Blog1 .blog-feeds a{color:#777!important}
+    html.hhh-shared-external #Blog1 .feed-links,html.hhh-shared-external .footer-inner{font-family:Arial,"Malgun Gothic",sans-serif!important;font-size:12px!important;color:#888!important}
+    html.hhh-shared-external .footer-outer{border-top:0!important}
+    html.hhh-shared-external #comment-editor{filter:grayscale(100%)}
+    @media(max-width:720px){
+      .hhh-shared-header{display:block;padding:20px 0 14px;min-height:86px}
+      .hhh-shared-brand{white-space:normal}
+      .hhh-shared-nav{margin-top:18px;gap:15px;font-size:11px}
+      html.hhh-shared-external,html.hhh-shared-external body{width:100%!important;min-width:0!important}
+      html.hhh-shared-external .content-outer{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+      html.hhh-shared-external .content-inner{padding:10px 16px!important;box-sizing:border-box}
+      html.hhh-shared-external .tabs-inner,html.hhh-shared-external .main-inner{padding-left:0!important;padding-right:0!important}
+      html.hhh-shared-external #crosscol,html.hhh-shared-external .main-outer,html.hhh-shared-external #main{margin-left:0!important;margin-right:0!important;max-width:100%!important;min-width:0!important}
+      html.hhh-shared-external .columns-inner{padding:0!important}
+      html.hhh-shared-external .column-center-outer,html.hhh-shared-external .column-right-outer,html.hhh-shared-external .column-left-outer{float:none!important;width:100%!important;margin:0!important;min-width:0!important;clear:both}
+      html.hhh-shared-external .column-center-inner,html.hhh-shared-external .column-right-inner,html.hhh-shared-external #sidebar-right-1{width:100%!important;max-width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+      html.hhh-shared-external #Blog1 .post-body img{max-width:100%!important;height:auto!important}
+    }
+  `;
+  function makeHeader() {
+    const head = document.createElement("header");
+    head.className = "hhh-shared-header";
+    head.setAttribute("data-hhh-common-header", "1");
+    const brand = document.createElement("a");
+    brand.className = "hhh-shared-brand";
+    brand.href = HHH_HOME;
+    const lastSpace = BRAND.bold.lastIndexOf(" ");
+    brand.appendChild(document.createTextNode(BRAND.bold.slice(0, lastSpace + 1)));
+    const a = document.createElement("span");
+    a.className = "hhh-shared-a";
+    a.textContent = BRAND.bold.slice(lastSpace + 1);
+    const light = document.createElement("span");
+    light.className = "hhh-shared-light";
+    light.textContent = BRAND.light;
+    const subtitle = document.createElement("small");
+    subtitle.textContent = BRAND.subtitle;
+    brand.append(a, light, subtitle);
+    const nav = document.createElement("nav");
+    nav.className = "hhh-shared-nav";
+    nav.setAttribute("aria-label", "HHH architects menu");
+    NAV.forEach(function ([name, href, kind]) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = name;
+      if (kind === "personal") link.className = "hhh-shared-personal";
+      nav.appendChild(link);
+    });
+    head.append(brand, nav);
+    return head;
+  }
+  function install() {
+    const slots = Array.from(document.querySelectorAll("[data-hhh-header]"));
+    const oldHeaders = Array.from(document.querySelectorAll("#hhh-office-demo .hhh-bar,#hhh-project .hp-header,#hhh-project .hhh-bar"));
+    if (!slots.length && !oldHeaders.length) return;
+    if (!document.getElementById("hhh-shared-header-css")) {
+      const style = document.createElement("style");
+      style.id = "hhh-shared-header-css";
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
+    if (!isMain) {
+      document.documentElement.classList.add("hhh-shared-external");
+      let viewport = document.querySelector('meta[name="viewport"]');
+      if (!viewport) {
+        viewport = document.createElement("meta");
+        viewport.name = "viewport";
+        document.head.appendChild(viewport);
+      }
+      viewport.content = "width=device-width, initial-scale=1";
+    }
+    const hasLegacy = oldHeaders.length > 0 || document.querySelector("#hhh-office-demo .hhh-shared-header,#hhh-project .hhh-shared-header");
+    oldHeaders.forEach(function (old) { old.replaceWith(makeHeader()); });
+    slots.forEach(function (slot) {
+      if (isMain && hasLegacy) {
+        // Loader gadget is separate; avoid an empty extra widget above the existing header.
+        slot.hidden = true;
+        const widget = slot.closest(".widget.HTML");
+        if (widget && !widget.querySelector("#hhh-office-demo,#hhh-project")) widget.style.display = "none";
+        return;
+      }
+      if (!slot.querySelector("[data-hhh-common-header]")) slot.replaceChildren(makeHeader());
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
+  else install();
+})();
