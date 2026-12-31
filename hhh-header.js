@@ -46,7 +46,38 @@
       html.hhh-shared-external .content-inner{padding:10px 16px!important;box-sizing:border-box}
       html.hhh-shared-external .tabs-inner,html.hhh-shared-external .main-inner{padding-left:0!important;padding-right:0!important}
       html.hhh-shared-external #crosscol,html.hhh-shared-external .main-outer,html.hhh-shared-external #main{margin-left:0!important;margin-right:0!important;max-width:100%!important;min-width:0!important}
-      html.hhh-shared-external .columns-inner{padding:0!important}
+      /* Mobile-specific: Blogger Simple theme reserves fixed sidebar width
+         on .columns (not just .columns-inner). Remove that reservation only
+         on external architecture blogs, then stack BOTH columns at full width. */
+      html.hhh-shared-external .main-inner .columns,
+      html.hhh-shared-external .main-inner .columns-inner{
+        width:100%!important;max-width:100%!important;min-width:0!important;
+        padding:0!important;margin:0!important;box-sizing:border-box!important;
+      }
+      html.hhh-shared-external .main-inner .columns-inner{display:flow-root!important;height:auto!important}
+      html.hhh-shared-external .main-inner .column-center-outer,
+      html.hhh-shared-external .main-inner .column-right-outer,
+      html.hhh-shared-external .main-inner .column-left-outer{
+        float:none!important;clear:both!important;width:100%!important;min-width:0!important;max-width:100%!important;
+        margin:0!important;padding:0!important;left:auto!important;right:auto!important;box-sizing:border-box!important;
+      }
+      html.hhh-shared-external .main-inner .column-center-inner,
+      html.hhh-shared-external .main-inner .column-right-inner,
+      html.hhh-shared-external .main-inner .column-left-inner,
+      html.hhh-shared-external .main-inner #main,
+      html.hhh-shared-external .main-inner .sidebar{
+        width:100%!important;max-width:100%!important;min-width:0!important;
+        margin:0!important;padding:0!important;box-sizing:border-box!important;
+      }
+      html.hhh-shared-external .main-inner .fauxcolumn-center-outer,
+      html.hhh-shared-external .main-inner .fauxcolumn-right-outer,
+      html.hhh-shared-external .main-inner .fauxcolumn-left-outer{display:none!important}
+      html.hhh-shared-external .main-inner .column-right-outer:not(:empty){margin-top:24px!important}
+      html.hhh-shared-external .sidebar .widget{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere}
+      html.hhh-shared-external #Blog1 .post-body{max-width:100%!important;min-width:0!important;overflow-wrap:anywhere}
+      html.hhh-shared-external #Blog1 .post-body table{max-width:100%;box-sizing:border-box}
+      html.hhh-shared-external #Blog1 .post-body iframe{max-width:100%!important}
+
       html.hhh-shared-external .column-center-outer,html.hhh-shared-external .column-right-outer,html.hhh-shared-external .column-left-outer{float:none!important;width:100%!important;margin:0!important;min-width:0!important;clear:both}
       html.hhh-shared-external .column-center-inner,html.hhh-shared-external .column-right-inner,html.hhh-shared-external #sidebar-right-1{width:100%!important;max-width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important}
       html.hhh-shared-external #Blog1 .post-body img{max-width:100%!important;height:auto!important}
