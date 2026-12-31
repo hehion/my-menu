@@ -13,7 +13,7 @@
     ["CONTACT", "mailto:hehion@gmail.com"],
     ["HeHion", "https://hhcenter.blogspot.com/", "personal"]
   ];
-  const SITES = new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs"]);
+  const SITES = new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
   const site = location.hostname.toLowerCase().split(".")[0];
   if (!SITES.has(site)) return;
   const isMain = site === "hhharch";
