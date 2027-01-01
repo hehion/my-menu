@@ -1,4 +1,4 @@
-/* 20270102_022804_menu.js */
+/* 20270102_023648_menu.js */
 (function() {
   const menuHTML = `
 
@@ -927,6 +927,14 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     const style = document.createElement("style");
     style.id = "hh-personal-mobile-sidebar-css";
     style.textContent = `@media (max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3) {
+    html.hh-personal-standard:has(#hh-personal-mobile-sidebar-menu) :is(.content-outer,.content-inner,.main-outer,.main-inner,.main-inner .columns,.main-inner .columns-inner){
+    padding-top:0!important;margin-top:0!important;
+  }
+  html.hh-personal-standard:has(#hh-personal-mobile-sidebar-menu) :is(.tabs-outer,.tabs-inner,.header-outer,.header-inner){
+    padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
+  }
+  html.hh-personal-standard:has(#hh-personal-mobile-sidebar-menu) #navbar.no-items{display:none!important}
+  
   #hh-personal-mobile-sidebar-menu {
     position:sticky; top:100px; z-index:20;
     width:100%; max-width:100%; box-sizing:border-box;
@@ -964,14 +972,26 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     content.className = "hh-personal-mobile-sidebar-content";
     menu.append(title, content);
     const mobile = window.matchMedia("(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3)");
+    const mainOuter=main.closest(".main-outer");
+    function closeTopGap(){
+      if(!mobile.matches||!mainOuter||!menu.isConnected||window.scrollY>3)return;
+      mainOuter?.style.removeProperty("top");
+      const prev=[];
+      for(let el=mainOuter.previousElementSibling;el;el=el.previousElementSibling)prev.push(el);
+      if(prev.some(e=>e.getBoundingClientRect().height>2&&e.checkVisibility()))return;
+      const gap=main.getBoundingClientRect().top-100;
+      if(gap>0&&gap<100)mainOuter.style.setProperty("top",(-gap)+"px","important");
+    }
     function update() {
       if (mobile.matches) {
         if (!menu.isConnected) {
           main.prepend(menu);
           content.append(sidebar);
+          closeTopGap();
         }
       } else {
         if (menu.isConnected) {
+          mainOuter?.style.removeProperty("top");
           anchor.after(sidebar);
           menu.remove();
           menu.open = false;
@@ -980,7 +1000,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     }
     if (mobile.addEventListener) mobile.addEventListener("change", update);
     else mobile.addListener(update);
-    update();
+    update();window.addEventListener("load",closeTopGap,{once:true});window.addEventListener("resize",closeTopGap,{passive:true});
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init, {once:true});
