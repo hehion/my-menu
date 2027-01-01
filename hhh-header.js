@@ -1,4 +1,4 @@
-/* 20270102_022226_hhh-header.js */
+/* 20270102_022804_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -804,7 +804,7 @@
     html.hhh-mobile-type #hhh-project .hp-body p{font-size:16px!important}
     html.hhh-mobile-type #hhh-project figcaption{font-size:14px!important}
     html.hhh-mobile-type #Blog1 .post-body{font-size:15px!important;line-height:1.65!important}
-    html.hhh-mobile-type #Blog1 h3.post-title,html.hhh-mobile-type #Blog1 h3.post-title a{font-size:18px!important}
+    html.hhh-mobile-type #Blog1 h3.post-title,html.hhh-mobile-type #Blog1 h3.post-title a{font-size:16px!important}
     html.hhh-mobile-type #Blog1 h2.date-header,html.hhh-mobile-type #Blog1 h2.date-header span{font-size:13px!important}
     html.hhh-mobile-type #Blog1 .comment-link,html.hhh-mobile-type #Blog1 .post-footer,html.hhh-mobile-type #Blog1 #comments,html.hhh-mobile-type #Blog1 #comments h4{font-size:13px!important;line-height:1.6!important}
     html.hhh-mobile-type #Blog1::before,html.hhh-mobile-type #ContactForm1 .title{font-size:14px!important}

@@ -1,4 +1,4 @@
-/* 20270102_022226_menu.js */
+/* 20270102_022804_menu.js */
 (function() {
   const menuHTML = `
 
@@ -890,7 +890,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
          html.hh-personal-standard #Blog1 .post-body img,html.hh-personal-standard #Blog1 .post-body iframe{max-width:100%!important;height:auto!important;box-sizing:border-box!important}
          html.hh-personal-standard #Blog1 .post-body .separator:has(>a:only-child>img){width:100%!important;margin-left:0!important;margin-right:0!important}
          html.hh-personal-standard #Blog1 .post-body .separator>a:only-child:has(>img){display:block!important;margin:0!important;text-align:center!important}
-         html.hh-personal-standard #Blog1 h3.post-title,html.hh-personal-standard #Blog1 h3.post-title a{font-size:18px!important}
+         html.hh-personal-standard #Blog1 h3.post-title,html.hh-personal-standard #Blog1 h3.post-title a{font-size:16px!important}
          html.hh-personal-standard #Blog1 h2.date-header,html.hh-personal-standard #Blog1 h2.date-header span{font-size:13px!important}
          html.hh-personal-standard .footer-inner,html.hh-personal-standard .widget.Attribution .widget-content{font-size:13px!important}
          html.hh-personal-standard .widget.ContactForm form,html.hh-personal-standard .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message),html.hh-personal-standard .widget.BlogSearch input.gsc-input{font-size:15px!important}
