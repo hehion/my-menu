@@ -1,4 +1,4 @@
-/* 20270102_012852_hhh-header.js */
+/* 20270102_014746_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -373,7 +373,7 @@
       if(!attribution.querySelector(".hhh-subscribe")){
         const link=feed ? feed.cloneNode(true) : document.createElement("a");
         if(postsFeed)link.href=postsFeed.href;
-        link.textContent="Subscribe";
+        link.textContent="Subscribe.";
         link.className="hhh-subscribe";
         link.target="_blank";
         link.rel="noopener noreferrer";
@@ -817,4 +817,30 @@
   `;document.documentElement.classList.add("hhh-mobile-type");document.head.append(style)
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* Subscribe: text-only, gentle attention cue when visible. */
+(function(){
+  function init(){
+    const selector=".widget.Attribution .hhh-subscribe";
+    const links=[...document.querySelectorAll(selector)];
+    if(!links.length)return;
+    if(!document.getElementById("hhh-subscribe-glow")){
+      const style=document.createElement("style");style.id="hhh-subscribe-glow";
+      style.textContent=`
+      .widget.Attribution .hhh-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b6b6b6;transition:color .25s,text-shadow .25s}
+      .widget.Attribution .hhh-subscribe:hover,.widget.Attribution .hhh-subscribe:focus-visible{color:#315e90!important;text-shadow:0 0 6px rgba(79,141,195,.4)}
+      .widget.Attribution .hhh-subscribe.hh-subscribe-glow-active{animation:hhh-subscribe-glint 2.35s ease-in-out infinite}
+      @keyframes hhh-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#315e90;text-shadow:0 0 4px rgba(103,165,219,.63),0 0 10px rgba(103,165,219,.32)}}
+      @media(prefers-reduced-motion:reduce){.widget.Attribution .hhh-subscribe{animation:none!important;transition:none!important}}
+      `;document.head.append(style);
+    }
+    links.forEach(link=>{
+      if(link.dataset.hhGlowReady)return;link.dataset.hhGlowReady="1";
+      if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle("hh-subscribe-glow-active",entry.isIntersecting)),{threshold:.5});observer.observe(link)}
+      else link.classList.add("hh-subscribe-glow-active");
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  window.addEventListener("load",init,{once:true});
 })();

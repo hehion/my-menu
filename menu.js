@@ -1,4 +1,4 @@
-/* 20270102_014349_menu.js */
+/* 20270102_014746_menu.js */
 (function() {
   const menuHTML = `
 
@@ -907,7 +907,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
    const feed=document.querySelector("#Blog1 .blog-feeds a.feed-link,#Blog1 .feed-links a[type='application/atom+xml']");
    const postsFeed=document.querySelector('link[rel="alternate"][type="application/atom+xml"][href*="/feeds/posts/default"]');
    if(attribution&&(feed||postsFeed)&&!attribution.querySelector(".hh-personal-subscribe")){
-     const link=feed?feed.cloneNode(true):document.createElement("a");if(postsFeed)link.href=postsFeed.href;link.textContent="Subscribe";link.className="hh-personal-subscribe";link.target="_blank";link.rel="noopener noreferrer";attribution.append(" ",link);
+     const link=feed?feed.cloneNode(true):document.createElement("a");if(postsFeed)link.href=postsFeed.href;link.textContent="Subscribe.";link.className="hh-personal-subscribe";link.target="_blank";link.rel="noopener noreferrer";attribution.append(" ",link);
    }
    const pager=document.querySelector("#Blog1 #blog-pager");if(pager&&!pager.querySelector("a:not(.home-link)"))pager.style.display="none";
  }
@@ -986,3 +986,29 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
   else init();
 })();
 
+
+/* Subscribe: text-only, gentle attention cue when visible. */
+(function(){
+  function init(){
+    const selector=".widget.Attribution .hh-personal-subscribe";
+    const links=[...document.querySelectorAll(selector)];
+    if(!links.length)return;
+    if(!document.getElementById("hh-personal-subscribe-glow")){
+      const style=document.createElement("style");style.id="hh-personal-subscribe-glow";
+      style.textContent=`
+      html.hh-personal-standard .widget.Attribution .hh-personal-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b6b6b6;transition:color .25s,text-shadow .25s}
+      .widget.Attribution .hh-personal-subscribe:hover,.widget.Attribution .hh-personal-subscribe:focus-visible{color:#315e90!important;text-shadow:0 0 6px rgba(79,141,195,.4)}
+      .widget.Attribution .hh-personal-subscribe.hh-subscribe-glow-active{animation:hh-personal-subscribe-glint 2.35s ease-in-out infinite}
+      @keyframes hh-personal-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#315e90;text-shadow:0 0 4px rgba(103,165,219,.63),0 0 10px rgba(103,165,219,.32)}}
+      @media(prefers-reduced-motion:reduce){.widget.Attribution .hh-personal-subscribe{animation:none!important;transition:none!important}}
+      `;document.head.append(style);
+    }
+    links.forEach(link=>{
+      if(link.dataset.hhGlowReady)return;link.dataset.hhGlowReady="1";
+      if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle("hh-subscribe-glow-active",entry.isIntersecting)),{threshold:.5});observer.observe(link)}
+      else link.classList.add("hh-subscribe-glow-active");
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  window.addEventListener("load",init,{once:true});
+})();
