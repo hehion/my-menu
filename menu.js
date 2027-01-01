@@ -1,4 +1,4 @@
-/* 20270102_024731_menu.js */
+/* 20270102_031026_menu.js */
 (function() {
   const menuHTML = `
 
@@ -841,6 +841,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
        html.hh-personal-standard #Blog1 h2.date-header,html.hh-personal-standard #Blog1 h2.date-header span{background:none!important;background-image:none!important;color:#222!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
        html.hh-personal-standard #Blog1 h2.date-header span{padding:0!important;font-family:inherit!important}
        html.hh-personal-standard #Blog1 .blog-posts .date-outer~.date-outer>h2.date-header{padding-top:16px!important}
+       html.hh-personal-standard #Blog1 iframe#comment-editor,html.hh-personal-standard #Blog1 iframe.blogger-comment-from-post{filter:grayscale(100%)!important;-webkit-filter:grayscale(100%)!important}
        html.hh-personal-standard #Blog1 .post-footer{background:#fafafa!important;border-bottom:1px solid #fafafa!important;line-height:1.6!important;box-shadow:none!important}
        html.hh-personal-standard #Blog1 .comment-link,html.hh-personal-standard #Blog1 #comments,html.hh-personal-standard #Blog1 #comments h4{color:#777!important;font-size:13px!important;font-family:inherit!important;font-weight:400!important}
        html.hh-personal-standard #Blog1 .hh-personal-post-divider .post{margin-bottom:16px!important}
