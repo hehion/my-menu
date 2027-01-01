@@ -1,4 +1,4 @@
-/* 20270102_012222_hhh-header.js */
+/* 20270102_012852_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -688,7 +688,8 @@
       html.hhh-arc-design .footer-outer{border-top:0!important}
       html.hhh-arc-design .footer-inner,html.hhh-arc-design #Attribution1 .widget-content,html.hhh-arc-design #Blog1 .feed-links{font-family:inherit!important;font-size:12px!important;color:#888!important;text-align:center!important}
       html.hhh-arc-design #Attribution1 a{color:#777!important}
-      html.hhh-arc-design #Blog1 .hhh-arc-post-divider{border-bottom:1px dotted #ccc!important;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1!important}
+      html.hhh-arc-design #Blog1 .hhh-arc-post-divider .post{margin-bottom:16px!important}
+       html.hhh-arc-design #Blog1 .hhh-arc-post-divider{border-bottom:1px dotted #ccc!important;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1!important}
 
       html.hhh-arc-design:has(.hhh-subscribe) #Blog1 .blog-feeds{display:none!important}
       @media(min-width:721px) and (max-width:1100px){
