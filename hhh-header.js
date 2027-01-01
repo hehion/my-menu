@@ -1,4 +1,4 @@
-/* 20270102_011156_hhh-header.js */
+/* 20270102_011654_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -657,10 +657,10 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 })();
 
-/* ARC DESIGN pilot — same HHH masthead and native lower controls, without changing posts or sidebar. */
+/* HHH external blogs — same HHH masthead and native lower controls, without changing posts or sidebar. */
 (function(){
   "use strict";
-  if(location.hostname.toLowerCase().split(".")[0]!=="hharchdesign")return;
+  if(!new Set(["hharchdesign","hharchlesson","hharchstudy","hharchelements","hharchug","hhinnc","hhincs"]).has(location.hostname.toLowerCase().split(".")[0]))return;
   function init(){
     const slot=document.querySelector("[data-hhh-header]");
     const head=slot&&slot.querySelector(".hhh-shared-header");
@@ -713,7 +713,7 @@
       html.hhh-arc-design .widget.BlogSearch td.gsc-search-button{padding:0!important;vertical-align:middle!important}
       html.hhh-arc-design .widget.BlogSearch input.gsc-input{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:30px!important;box-sizing:border-box!important;margin:0!important;padding:10px!important;border-radius:0!important;border:1px solid #f5f5f5!important;background:#f5f5f5!important;color:#222!important;box-shadow:none!important;font-family:inherit!important}
       html.hhh-arc-design .widget.BlogSearch input.gsc-input:focus-visible{outline:1px solid #777!important;outline-offset:2px}
-      html.hhh-arc-design .widget.BlogSearch input.gsc-search-button{min-width:82px!important;min-height:30px!important;height:30px!important;line-height:28px!important;padding:0 20px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin:0!important;cursor:pointer}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-search-button{width:82px!important;min-width:82px!important;max-width:82px!important;min-height:30px!important;height:30px!important;line-height:28px!important;padding:0 8px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin:0!important;cursor:pointer}
       html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:hover{background:#444!important;border-color:#444!important}
       html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:focus-visible{outline:2px solid #777;outline-offset:3px}
 
@@ -737,6 +737,8 @@
       @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
         html.hhh-arc-design{--hhh-arc-height:61px;--hhh-arc-side:18px}
         html.hhh-arc-design .content-inner{padding:0 18px 10px!important}
+        html.hhh-arc-design .content-fauxcolumn-outer{width:100%!important;min-width:0!important;max-width:100%!important}
+        html.hhh-arc-design #Blog1 .post-body div:has(>table){max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important}
         html.hhh-arc-design .hhh-arc-header{gap:0!important}
         html.hhh-arc-design .hhh-arc-header .hhh-shared-brand{font-size:24px!important}
         html.hhh-arc-design .hhh-arc-header>nav.hhh-shared-nav{display:none!important}
@@ -767,6 +769,7 @@
       document.addEventListener("keydown",e=>{if(e.key==="Escape")menu.open=false});
       document.addEventListener("click",e=>{if(menu.open&&!head.contains(e.target))menu.open=false});
     }
+    document.querySelectorAll(".widget.BlogSearch input.gsc-search-button[type=submit]").forEach(b=>{b.value="SEARCH"});
     // Move mounted masthead out of Blogger's fixed-width wrapper; keep reserved height.
     document.body.prepend(head);
     // Keep existing post content and widgets; use the same dotted separator between posts only.
