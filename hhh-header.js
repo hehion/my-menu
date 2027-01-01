@@ -150,3 +150,74 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
   else install();
 })();
+
+(function () {
+  const externalSites = new Set(["hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
+  if (!externalSites.has(location.hostname.toLowerCase().split(".")[0])) return;
+  function init() {
+    if (document.getElementById("hhh-mobile-sidebar-css") || document.getElementById("hhh-mobile-sidebar-menu")) return;
+    const main = document.getElementById("main");
+    const sidebar = document.querySelector(".main-inner .column-right-outer");
+    if (!main || !sidebar || sidebar.contains(main) || !sidebar.querySelector(".widget")) return;
+    const style = document.createElement("style");
+    style.id = "hhh-mobile-sidebar-css";
+    style.textContent = `@media (max-width:720px) {
+  #hhh-mobile-sidebar-menu {
+    position:sticky; top:0; z-index:20;
+    width:100%; max-width:100%; box-sizing:border-box;
+    margin:0 0 14px; background:#fff;
+    border-top:1px solid #ddd; border-bottom:1px solid #ddd;
+  }
+  #hhh-mobile-sidebar-menu > summary {
+    display:flex; align-items:center; justify-content:space-between;
+    min-height:48px; padding:0 4px; cursor:pointer; list-style:none;
+    font:600 12px Arial,sans-serif; letter-spacing:.12em; color:#222;
+  }
+  #hhh-mobile-sidebar-menu > summary::-webkit-details-marker {display:none}
+  #hhh-mobile-sidebar-menu > summary::after {content:"";display:block;width:8px;height:8px;border-right:1px solid #777;border-bottom:1px solid #777;transform:rotate(45deg);margin:0 4px 4px 0}
+#hhh-mobile-sidebar-menu[open] > summary::after {transform:rotate(225deg)}
+  #hhh-mobile-sidebar-menu > .hhh-mobile-sidebar-content {
+    max-height:55vh; overflow:auto; padding:0 4px 12px;
+    border-top:1px solid #eee; box-sizing:border-box;
+  }
+  html #hhh-mobile-sidebar-menu .column-right-outer,
+  html #hhh-mobile-sidebar-menu .column-right-inner,
+  html #hhh-mobile-sidebar-menu #sidebar-right-1 {
+    position:static!important; float:none!important;
+    width:100%!important; min-width:0!important; max-width:100%!important;
+    margin:0!important; padding:0!important; box-sizing:border-box!important;
+  }
+}`;
+    document.head.appendChild(style);
+    const anchor = document.createComment("HHH original sidebar position");
+    sidebar.before(anchor);
+    const menu = document.createElement("details");
+    menu.id = "hhh-mobile-sidebar-menu";
+    const title = document.createElement("summary");
+    title.textContent = "SIDEBAR MENU";
+    const content = document.createElement("div");
+    content.className = "hhh-mobile-sidebar-content";
+    menu.append(title, content);
+    const mobile = window.matchMedia("(max-width:720px)");
+    function update() {
+      if (mobile.matches) {
+        if (!menu.isConnected) {
+          main.prepend(menu);
+          content.append(sidebar);
+        }
+      } else {
+        if (menu.isConnected) {
+          anchor.after(sidebar);
+          menu.remove();
+          menu.open = false;
+        }
+      }
+    }
+    if (mobile.addEventListener) mobile.addEventListener("change", update);
+    else mobile.addListener(update);
+    update();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();
