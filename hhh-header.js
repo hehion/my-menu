@@ -1,4 +1,4 @@
-/* 20270101_161222_hhh-header.js */
+/* 20270101_165241_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -18,6 +18,14 @@
   const site = location.hostname.toLowerCase().split(".")[0];
   if (!SITES.has(site)) return;
   const isMain = site === "hhharch";
+  // All architecture pages share a real device-width viewport.
+  let initialViewport = document.querySelector('meta[name="viewport"]');
+  if (!initialViewport) {
+    initialViewport = document.createElement("meta");
+    initialViewport.name = "viewport";
+    document.head.appendChild(initialViewport);
+  }
+  initialViewport.content = "width=device-width, initial-scale=1";
   const css = `
     .hhh-shared-header,.hhh-shared-header *{box-sizing:border-box}
     .hhh-shared-header{width:100%;min-height:86px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:0;border-bottom:1px solid #ddd;background:#fff;color:#171717;font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65}
@@ -38,7 +46,7 @@
     html.hhh-shared-external #Blog1 .feed-links,html.hhh-shared-external .footer-inner{font-family:Arial,"Malgun Gothic",sans-serif!important;font-size:12px!important;color:#888!important}
     html.hhh-shared-external .footer-outer{border-top:0!important}
     html.hhh-shared-external #comment-editor{filter:grayscale(100%)}
-    @media(max-width:720px){
+    @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
       .hhh-shared-header{display:block;padding:20px 0 14px;min-height:86px}
       .hhh-shared-brand{white-space:normal}
       .hhh-shared-nav{margin-top:18px;gap:15px;font-size:11px}
@@ -162,7 +170,7 @@
     if (!main || !sidebar || sidebar.contains(main) || !sidebar.querySelector(".widget")) return;
     const style = document.createElement("style");
     style.id = "hhh-mobile-sidebar-css";
-    style.textContent = `@media (max-width:720px) {
+    style.textContent = `@media (max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3) {
   #hhh-mobile-sidebar-menu {
     position:sticky; top:0; z-index:20;
     width:100%; max-width:100%; box-sizing:border-box;
@@ -199,7 +207,7 @@
     const content = document.createElement("div");
     content.className = "hhh-mobile-sidebar-content";
     menu.append(title, content);
-    const mobile = window.matchMedia("(max-width:720px)");
+    const mobile = window.matchMedia("(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3)");
     function update() {
       if (mobile.matches) {
         if (!menu.isConnected) {
@@ -298,7 +306,7 @@
     .widget.ContactForm .contact-form-button-submit:hover{background:#444!important;border-color:#444!important}
     .widget.ContactForm .contact-form-button-submit:focus-visible{outline:2px solid #777;outline-offset:3px}
     .widget.ContactForm .contact-form-button-submit:disabled{opacity:.6;cursor:default}
-    @media(max-width:720px){.widget.ContactForm{width:90%!important;margin:20px auto!important}}
+    @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){.widget.ContactForm{width:90%!important;margin:20px auto!important}}
   `;
   function apply(){
     const widgets=document.querySelectorAll(".widget.ContactForm");
@@ -346,7 +354,7 @@
         #blog-pager .home-link{display:none!important}
         .widget.Attribution .hhh-subscribe{display:inline;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;color:#777;text-decoration:none;white-space:nowrap;margin-left:8px}
         .widget.Attribution .hhh-subscribe:hover{text-decoration:underline}
-        @media(max-width:720px){
+        @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
           #Blog1 .post-body .separator:has(>a:only-child>img),
           #Blog1 .post-body .separator:has(>img:only-child){width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
           #Blog1 .post-body .separator>a:only-child:has(>img){display:block!important;float:none!important;margin-left:0!important;margin-right:0!important;padding:0!important;max-width:100%!important;text-align:center!important}
@@ -400,7 +408,7 @@
  }
  const css=`
  .hhh-shared-header .hhh-detail-mobile-menu{display:none}
- @media(max-width:720px){
+ @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
    html.hhh-detail-responsive,html.hhh-detail-responsive body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
    html.hhh-detail-responsive .content-outer,
    html.hhh-detail-responsive .content-inner,
@@ -509,7 +517,7 @@
          height:auto!important;margin:0!important;padding:0!important;object-fit:contain!important;
          border:0!important;box-shadow:none!important;background:transparent!important
        }
-       @media(max-width:720px){
+       @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
          html.hhh-detail-masthead #hhh-project{padding-top:var(--hhh-detail-pad-top,61px)!important}
          html.hhh-detail-masthead #hhh-project .hhh-shared-header{min-height:61px!important;height:61px!important;padding:0 18px!important;gap:0!important}
          html.hhh-detail-masthead #hhh-project .hhh-shared-brand{font-size:24px!important}
