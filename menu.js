@@ -1,4 +1,4 @@
-/* 20270102_012852_menu.js */
+/* 20270102_013738_menu.js */
 (function() {
   const menuHTML = `
 
@@ -860,7 +860,8 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
        }
       /* Match the HHH body side line; sidebar is 120% of its original 210px. */
       @media (min-width:721px) and (pointer:fine), (min-width:721px) and (pointer:none), (min-width:721px) and (aspect-ratio > 2/3){
-        html.hh-personal-standard{--hh-personal-sidebar:252px;--hh-personal-body-side:clamp(22px,5vw,82px)}
+        html.hh-personal-standard{--hh-personal-sidebar:0px;--hh-personal-body-side:clamp(22px,5vw,82px)}
+        html.hh-personal-standard:has(.column-right-outer .widget){--hh-personal-sidebar:252px}
         html.hh-personal-standard body{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
         html.hh-personal-standard .content-outer,html.hh-personal-standard .content-fauxcolumn-outer{width:100%!important;max-width:1500px!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
         html.hh-personal-standard .content-inner{width:100%!important;max-width:none!important;min-width:0!important;padding-left:var(--hh-personal-body-side)!important;padding-right:var(--hh-personal-body-side)!important;box-sizing:border-box!important}
@@ -871,7 +872,8 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
         html.hh-personal-standard .main-inner .fauxcolumn-right-outer{width:var(--hh-personal-sidebar)!important}
         html.hh-personal-standard .main-inner .column-right-outer{width:var(--hh-personal-sidebar)!important;min-width:0!important;margin-right:calc(-1 * var(--hh-personal-sidebar))!important}
         html.hh-personal-standard .main-inner .column-center-inner #main{margin-left:0!important}
-        html.hh-personal-standard #Blog1{margin-left:0!important;margin-right:18px!important}
+        html.hh-personal-standard #Blog1{margin-left:0!important;margin-right:0!important}
+        html.hh-personal-standard:has(.column-right-outer .widget) #Blog1{margin-right:18px!important}
         html.hh-personal-standard #sidebar-right-1{margin-right:0!important}
       }
        @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
