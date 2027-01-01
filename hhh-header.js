@@ -1,4 +1,4 @@
-/* 20270102_010545_hhh-header.js */
+/* 20270102_011156_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -700,6 +700,8 @@
         html.hhh-arc-design #Blog1 .post-body img,html.hhh-arc-design #Blog1 .post-body iframe{max-width:100%!important;height:auto!important}
       }
 
+      html.hhh-arc-design #Blog1 .post-footer{background-color:#fafafa!important;background-image:none!important;border-bottom-color:#fafafa!important}
+      html.hhh-arc-design #Blog1 .blog-posts .date-outer ~ .date-outer > h2.date-header{padding-top:16px!important}
       /* Date heading: no pill background, natural dark text. */
       html.hhh-arc-design #Blog1 h2.date-header,html.hhh-arc-design #Blog1 h2.date-header span{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:#222!important}
       html.hhh-arc-design #Blog1 h2.date-header span{padding:0!important;font-family:inherit!important}
@@ -714,6 +716,23 @@
       html.hhh-arc-design .widget.BlogSearch input.gsc-search-button{min-width:82px!important;min-height:30px!important;height:30px!important;line-height:28px!important;padding:0 20px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin:0!important;cursor:pointer}
       html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:hover{background:#444!important;border-color:#444!important}
       html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:focus-visible{outline:2px solid #777;outline-offset:3px}
+
+      /* Match the HHH body side line; sidebar is 120% of its original 210px. */
+      @media (min-width:721px) and (pointer:fine), (min-width:721px) and (pointer:none), (min-width:721px) and (aspect-ratio > 2/3){
+        html.hhh-arc-design{--hhh-arc-sidebar:252px;--hhh-arc-body-side:clamp(22px,5vw,82px)}
+        html.hhh-arc-design body{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+        html.hhh-arc-design .content-outer,html.hhh-arc-design .content-fauxcolumn-outer{width:100%!important;max-width:1500px!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+        html.hhh-arc-design .content-inner{width:100%!important;max-width:none!important;min-width:0!important;padding:0 var(--hhh-arc-body-side)!important;box-sizing:border-box!important}
+        html.hhh-arc-design .region-inner{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
+        html.hhh-arc-design .main-outer{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+        html.hhh-arc-design .main-inner .columns{padding-right:var(--hhh-arc-sidebar)!important;padding-left:0!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+        html.hhh-arc-design .main-inner .fauxcolumn-center-outer{right:var(--hhh-arc-sidebar)!important}
+        html.hhh-arc-design .main-inner .fauxcolumn-right-outer{width:var(--hhh-arc-sidebar)!important}
+        html.hhh-arc-design .main-inner .column-right-outer{width:var(--hhh-arc-sidebar)!important;min-width:0!important;margin-right:calc(-1 * var(--hhh-arc-sidebar))!important}
+        html.hhh-arc-design .main-inner .column-center-inner #main{margin-left:0!important}
+        html.hhh-arc-design #Blog1{margin-left:0!important;margin-right:18px!important}
+        html.hhh-arc-design #sidebar-right-1{margin-right:0!important}
+      }
       @media(max-width:900px){html.hhh-arc-design .hhh-arc-header .hhh-shared-nav{gap:15px!important}}
       @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
         html.hhh-arc-design{--hhh-arc-height:61px;--hhh-arc-side:18px}
