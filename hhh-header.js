@@ -10,7 +10,7 @@
     ["RESEARCH", HHH_HOME + "#hhh-research"],
     ["ABOUT", HHH_HOME + "#hhh-about"],
     ["JOURNAL", HHH_HOME + "#Blog1"],
-    ["CONTACT", "mailto:hehion@gmail.com"],
+    ["CONTACT", HHH_HOME + "#ContactForm1"],
     ["HeHion", "https://hhcenter.blogspot.com/", "personal"]
   ];
   const SITES = new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
