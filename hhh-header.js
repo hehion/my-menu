@@ -7,7 +7,7 @@
   const BRAND = { bold: "HHH a", light: "rchitects", subtitle: "에이치에이치에이치 건축사사무소" };
   const NAV = [
     ["WORK", HHH_HOME + "#hhh-work"],
-    ["RESEARCH", HHH_HOME + "#hhh-research"],
+    ["PROCESS", HHH_HOME + "#hhh-research"],
     ["ABOUT", HHH_HOME + "#hhh-about"],
     ["JOURNAL", HHH_HOME + "#Blog1"],
     ["CONTACT", HHH_HOME + "#ContactForm1"],
@@ -28,7 +28,7 @@
     .hhh-shared-brand .hhh-shared-light{font-weight:400;color:#888;letter-spacing:0}
     .hhh-shared-brand small{display:block;color:#777;font-size:11px;font-weight:400;letter-spacing:.03em}
     .hhh-shared-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.08em}
-    .hhh-shared-nav .hhh-shared-personal{border-left:1px solid #ddd;padding-left:15px;color:#777;font-weight:400;letter-spacing:0}
+    .hhh-shared-nav .hhh-shared-personal{border-left:1px solid #ddd;padding-left:15px;color:inherit;font-weight:400;letter-spacing:0;opacity:.5}
     [data-hhh-header]{width:100%;max-width:1200px;margin:0 auto;padding:0 2%;box-sizing:border-box}
     html.hhh-shared-external .header-outer{display:none!important}
     html.hhh-shared-external #Blog1 #comments,html.hhh-shared-external #Blog1 #comments h4{font-family:Arial,"Malgun Gothic",sans-serif!important;color:#777!important;font-size:13px!important;font-weight:400!important}
@@ -278,4 +278,53 @@
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
+})();
+
+
+/* HHH shared contact widget: style and displayed labels only; native Blogger submission stays intact. */
+(function(){
+  "use strict";
+  const sites=new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
+  if(!sites.has(location.hostname.toLowerCase().split(".")[0]))return;
+  const styleText=`
+    .widget.ContactForm{width:90%!important;max-width:none!important;box-sizing:border-box!important;margin:24px auto!important;padding:0!important;scroll-margin-top:88px}
+    .widget.ContactForm .title{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase}
+    .widget.ContactForm .contact-form-widget,.widget.ContactForm .contact-form-widget .form,.widget.ContactForm form{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important}
+    .widget.ContactForm input.contact-form-name,.widget.ContactForm input.contact-form-email,.widget.ContactForm textarea.contact-form-email-message{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;border:1px solid #f5f5f5!important;background:#f5f5f5!important;color:#222!important;box-shadow:none!important;font-family:inherit!important;padding:10px!important}
+    .widget.ContactForm textarea.contact-form-email-message{min-height:130px;resize:vertical}
+    .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message):focus-visible{outline:1px solid #777!important;outline-offset:2px}
+    .widget.ContactForm .contact-form-button-submit{min-width:82px;min-height:36px;padding:8px 20px!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin-left:0!important;cursor:pointer}
+    .widget.ContactForm .contact-form-button-submit:hover{background:#444!important;border-color:#444!important}
+    .widget.ContactForm .contact-form-button-submit:focus-visible{outline:2px solid #777;outline-offset:3px}
+    .widget.ContactForm .contact-form-button-submit:disabled{opacity:.6;cursor:default}
+    @media(max-width:720px){.widget.ContactForm{width:90%!important;margin:20px auto!important}}
+  `;
+  function apply(){
+    const widgets=document.querySelectorAll(".widget.ContactForm");
+    if(!widgets.length)return;
+    if(!document.getElementById("hhh-shared-contact-css")){
+      const style=document.createElement("style");
+      style.id="hhh-shared-contact-css";style.textContent=styleText;document.head.appendChild(style);
+    }
+    const strings={"이름":"Name","이메일":"Email","메시지":"Message"};
+    widgets.forEach(function(widget){
+      const form=widget.querySelector("form");
+      if(!form || form.dataset.hhhContactStyled==="1")return;
+      const walker=document.createTreeWalker(form,NodeFilter.SHOW_TEXT);
+      let node;
+      while((node=walker.nextNode())){
+        const key=node.nodeValue.trim();
+        if(Object.prototype.hasOwnProperty.call(strings,key))node.nodeValue=node.nodeValue.replace(key,strings[key]);
+      }
+      const submit=form.querySelector(".contact-form-button-submit");
+      if(submit){
+        if(submit.tagName==="INPUT")submit.value="SEND";
+        else if(submit.tagName==="BUTTON")submit.textContent="SEND";
+      }
+      form.dataset.hhhContactStyled="1";
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});
+  else apply();
+  window.addEventListener("load",apply,{once:true});
 })();
