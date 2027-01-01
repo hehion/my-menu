@@ -1,4 +1,4 @@
-/* 20270101_160847_hhh-header.js */
+/* 20270101_161222_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -568,6 +568,59 @@
    align();window.addEventListener("resize",align,{passive:true});
    window.addEventListener("load",align,{once:true});
    if("ResizeObserver" in window)new ResizeObserver(align).observe(reference);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* Detail: close measured mobile top gap and align native comments to metadata edges. */
+(function(){
+ "use strict";
+ if(location.hostname.toLowerCase().split(".")[0]!=="hhharch"||location.pathname==="/")return;
+ function init(){
+  const project=document.getElementById("hhh-project");
+  if(!project)return;
+  const header=project.querySelector(".hhh-shared-header");
+  const figure=project.querySelector(".hp-main.hhh-full-bleed");
+  const reference=project.querySelector(".hp-meta-list,.hp-meta,.hp-body")||project;
+  const comments=document.getElementById("comments");
+  if(!header)return;
+  if(!document.getElementById("hhh-detail-exact-alignment-css")){
+   const style=document.createElement("style");style.id="hhh-detail-exact-alignment-css";style.textContent=`
+    html.hhh-detail-masthead #hhh-project.hhh-detail-image-first .hp-body{padding-top:0!important}
+    html.hhh-detail-masthead #Blog1 #comments{
+     width:var(--hhh-detail-comments-width,100%)!important;max-width:none!important;
+     padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;
+     margin-left:auto!important;margin-right:auto!important;position:relative!important
+    }
+    html.hhh-detail-masthead #Blog1 #comment-editor{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+   `;document.head.appendChild(style);
+  }
+  function align(){
+   if(figure&&project.classList.contains("hhh-detail-image-first")){
+    const image=figure.querySelector("img");
+    if(image){
+     const gap=image.getBoundingClientRect().top+window.scrollY-header.getBoundingClientRect().bottom;
+     if(Number.isFinite(gap)&&Math.abs(gap)>0.5){
+      const current=parseFloat(getComputedStyle(project).marginTop)||0;
+      project.style.setProperty("margin-top",(current-gap)+"px","important");
+     }
+    }
+   }
+   if(comments){
+    const rect=reference.getBoundingClientRect(),cs=getComputedStyle(reference);
+    const left=rect.left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth||0);
+    const right=rect.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth||0);
+    if(right>left){
+     comments.style.setProperty("--hhh-detail-comments-width",(right-left)+"px");
+     comments.style.setProperty("left","0px","important");
+     comments.style.setProperty("left",(left-comments.getBoundingClientRect().left)+"px","important");
+    }
+   }
+  }
+  function schedule(){requestAnimationFrame(align)}
+  schedule();window.addEventListener("resize",schedule,{passive:true});
+  window.addEventListener("load",schedule,{once:true});
+  if("ResizeObserver" in window)new ResizeObserver(schedule).observe(header);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
