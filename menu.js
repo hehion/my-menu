@@ -1,4 +1,4 @@
-/* 20270102_023648_menu.js */
+/* 20270102_024028_menu.js */
 (function() {
   const menuHTML = `
 
@@ -1032,4 +1032,15 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
   window.addEventListener("load",init,{once:true});
+})();
+
+/* Blogger post images: remove template frame, preserve media and placement. */
+(function(){
+ function init(){
+  if(!document.documentElement.classList.contains("hh-personal-standard")||document.getElementById("hh-personal-standard-frameless-images"))return;
+  const style=document.createElement("style");style.id="hh-personal-standard-frameless-images";
+  style.textContent=`html.hh-personal-standard #Blog1 .post-body img{padding:0!important;border:0!important;box-shadow:none!important;-webkit-box-shadow:none!important;background:transparent!important;background-image:none!important}`;
+  document.head.append(style);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

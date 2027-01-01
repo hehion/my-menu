@@ -1,4 +1,4 @@
-/* 20270102_022804_hhh-header.js */
+/* 20270102_024028_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -871,6 +871,17 @@
   }
   apply();window.addEventListener("load",apply,{once:true});
   if(mobile.addEventListener)mobile.addEventListener("change",apply);else mobile.addListener(apply);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* Blogger post images: remove template frame, preserve media and placement. */
+(function(){
+ function init(){
+  if(!document.documentElement.classList.contains("hhh-mobile-type")||document.getElementById("hhh-mobile-type-frameless-images"))return;
+  const style=document.createElement("style");style.id="hhh-mobile-type-frameless-images";
+  style.textContent=`html.hhh-mobile-type #Blog1 .post-body img{padding:0!important;border:0!important;box-shadow:none!important;-webkit-box-shadow:none!important;background:transparent!important;background-image:none!important}`;
+  document.head.append(style);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
