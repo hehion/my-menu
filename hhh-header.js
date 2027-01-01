@@ -1,4 +1,4 @@
-/* 20270101_165329_hhh-header.js */
+/* 20270102_010004_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -655,4 +655,89 @@
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();
+
+/* ARC DESIGN pilot — same HHH masthead and native lower controls, without changing posts or sidebar. */
+(function(){
+  "use strict";
+  if(location.hostname.toLowerCase().split(".")[0]!=="hharchdesign")return;
+  function init(){
+    const slot=document.querySelector("[data-hhh-header]");
+    const head=slot&&slot.querySelector(".hhh-shared-header");
+    if(!head||document.documentElement.classList.contains("hhh-arc-design"))return;
+    document.documentElement.classList.add("hhh-arc-design");
+    document.documentElement.style.setProperty("--hhh-arc-font",getComputedStyle(document.body).fontFamily);
+    const style=document.createElement("style");
+    style.id="hhh-arc-design-css";
+    style.textContent=`
+      html.hhh-arc-design{--hhh-arc-height:76px;--hhh-arc-side:max(clamp(22px,5vw,82px),calc((100vw - 1500px)/2 + clamp(22px,5vw,82px)))}
+      html.hhh-arc-design .content-inner{padding-top:0!important}
+      html.hhh-arc-design .tabs-outer,html.hhh-arc-design .tabs-inner,html.hhh-arc-design #crosscol,html.hhh-arc-design #crosscol>.widget.HTML{margin:0!important;padding:0!important;border:0!important;background:none!important}
+      html.hhh-arc-design [data-hhh-header]{width:100%;max-width:none;margin:0;padding:0;height:var(--hhh-arc-height);min-height:var(--hhh-arc-height);box-sizing:border-box}
+      html.hhh-arc-design .hhh-arc-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;height:var(--hhh-arc-height)!important;min-height:var(--hhh-arc-height)!important;padding:0 var(--hhh-arc-side)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;flex-wrap:nowrap!important;border-bottom:1px solid #dedede!important;background:#fff!important;font-family:var(--hhh-arc-font,inherit)!important;z-index:9980!important;box-sizing:border-box!important}
+      html.hhh-arc-design .hhh-arc-header .hhh-shared-brand{font-family:inherit!important;font-size:26px!important;font-weight:700!important;letter-spacing:-.055em!important;white-space:nowrap!important}
+      html.hhh-arc-design .hhh-arc-header .hhh-shared-brand small{display:none!important}
+      html.hhh-arc-design .hhh-arc-header .hhh-shared-nav{font-family:inherit!important;font-size:13px!important;letter-spacing:.035em!important;font-weight:600!important;gap:clamp(17px,2.5vw,40px)!important;margin:0!important;flex-wrap:nowrap!important}
+      html.hhh-arc-design .hhh-arc-header .hhh-shared-personal{border:0!important;padding-left:0!important;opacity:.35}
+      html.hhh-arc-design .hhh-arc-menu{display:none}
+      html.hhh-arc-design #blog-pager{background:none!important;border:0!important;font-family:inherit!important;font-size:13px!important;color:#777!important}
+      html.hhh-arc-design #blog-pager a{color:#777!important;text-decoration:none!important}
+      html.hhh-arc-design #blog-pager a:hover{text-decoration:underline!important}
+      html.hhh-arc-design #blog-pager .home-link{display:none!important}
+      html.hhh-arc-design #Blog1 #comments,html.hhh-arc-design #Blog1 #comments h4,html.hhh-arc-design #Blog1 #comment-post-message{font-family:inherit!important;font-weight:400!important;font-size:13px!important;color:#777!important}
+      html.hhh-arc-design .footer-outer{border-top:0!important}
+      html.hhh-arc-design .footer-inner,html.hhh-arc-design #Attribution1 .widget-content,html.hhh-arc-design #Blog1 .feed-links{font-family:inherit!important;font-size:12px!important;color:#888!important;text-align:center!important}
+      html.hhh-arc-design #Attribution1 a{color:#777!important}
+      html.hhh-arc-design #Blog1 .hhh-arc-post-divider{border-bottom:1px dotted #ccc!important;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1!important}
+
+      html.hhh-arc-design:has(.hhh-subscribe) #Blog1 .blog-feeds{display:none!important}
+      @media(min-width:721px) and (max-width:1100px){
+        html.hhh-arc-design,html.hhh-arc-design body{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+        html.hhh-arc-design .content-outer,html.hhh-arc-design .content-inner,html.hhh-arc-design .main-outer,html.hhh-arc-design .main-inner{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+        html.hhh-arc-design .content-outer{width:100%!important;margin:0 auto!important}
+        html.hhh-arc-design .main-inner .columns{min-width:0!important;box-sizing:border-box!important}
+        html.hhh-arc-design .main-inner .columns-inner,html.hhh-arc-design .main-inner .column-center-outer,html.hhh-arc-design .main-inner .column-center-inner,html.hhh-arc-design #main,html.hhh-arc-design #Blog1,html.hhh-arc-design #Blog1 .post-body{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere}
+        html.hhh-arc-design #Blog1 .post-body img,html.hhh-arc-design #Blog1 .post-body iframe{max-width:100%!important;height:auto!important}
+      }
+      @media(max-width:900px){html.hhh-arc-design .hhh-arc-header .hhh-shared-nav{gap:15px!important}}
+      @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
+        html.hhh-arc-design{--hhh-arc-height:61px;--hhh-arc-side:18px}
+        html.hhh-arc-design .content-inner{padding:0 18px 10px!important}
+        html.hhh-arc-design .hhh-arc-header{gap:0!important}
+        html.hhh-arc-design .hhh-arc-header .hhh-shared-brand{font-size:24px!important}
+        html.hhh-arc-design .hhh-arc-header>nav.hhh-shared-nav{display:none!important}
+        html.hhh-arc-design .hhh-arc-menu{display:block;position:static}
+        html.hhh-arc-design .hhh-arc-menu>summary{display:flex;align-items:center;gap:10px;height:44px;list-style:none;cursor:pointer;font:600 12px/1.6 inherit;letter-spacing:.09em}
+        html.hhh-arc-design .hhh-arc-menu>summary::-webkit-details-marker{display:none}
+        html.hhh-arc-design .hhh-arc-icon{width:18px;display:grid;gap:5px}
+        html.hhh-arc-design .hhh-arc-icon i{display:block;height:1px;background:#222}
+        html.hhh-arc-design .hhh-arc-menu[open] .hhh-arc-icon i:first-child{transform:translateY(3px) rotate(45deg)}
+        html.hhh-arc-design .hhh-arc-menu[open] .hhh-arc-icon i:last-child{transform:translateY(-3px) rotate(-45deg)}
+        html.hhh-arc-design .hhh-arc-menu-links{position:absolute;left:0;right:0;top:60px;background:#fff;border-bottom:1px solid #ddd;padding:12px 18px;display:flex;flex-direction:column;text-align:right;z-index:50}
+        html.hhh-arc-design .hhh-arc-menu:not([open]) .hhh-arc-menu-links{display:none}
+        html.hhh-arc-design .hhh-arc-menu-links a{display:block;padding:12px 0;border-bottom:1px dotted #ccc;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1;font-family:inherit;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:.035em}
+        html.hhh-arc-design .hhh-arc-menu-links a:last-child{border:0;opacity:.35}
+      }
+    `.replace("font:600 12px/1.6 inherit","font-family:inherit;font-size:12px;font-weight:600;line-height:1.6");
+    document.head.append(style);
+    head.classList.add("hhh-arc-header");
+    const nav=head.querySelector(".hhh-shared-nav");
+    if(nav){
+      const menu=document.createElement("details");menu.className="hhh-arc-menu";
+      const summary=document.createElement("summary");summary.textContent="MENU";
+      const icon=document.createElement("span");icon.className="hhh-arc-icon";icon.setAttribute("aria-hidden","true");icon.append(document.createElement("i"),document.createElement("i"));summary.append(icon);
+      const links=document.createElement("nav");links.className="hhh-arc-menu-links";links.setAttribute("aria-label","모바일 메뉴");
+      Array.from(nav.querySelectorAll("a")).forEach(a=>links.append(a.cloneNode(true)));
+      menu.append(summary,links);head.append(menu);
+      links.addEventListener("click",e=>{if(e.target.closest("a"))menu.open=false});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")menu.open=false});
+      document.addEventListener("click",e=>{if(menu.open&&!head.contains(e.target))menu.open=false});
+    }
+    // Move mounted masthead out of Blogger's fixed-width wrapper; keep reserved height.
+    document.body.prepend(head);
+    // Keep existing post content and widgets; use the same dotted separator between posts only.
+    const posts=Array.from(document.querySelectorAll("#Blog1 .blog-posts .post-outer"));
+    posts.slice(0,-1).forEach(p=>p.classList.add("hhh-arc-post-divider"));
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
