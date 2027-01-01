@@ -1,3 +1,4 @@
+/* 20270102_012222_menu.js */
 (function() {
   const menuHTML = `
 
@@ -810,4 +811,87 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 
   document.write(menuHTML);
   document.write('<style>.title, h1.title, .header-outer, #header-outer, #header, .header, .header-inner, #header-inner { display: none !important; }</style>');
+})();
+/* HeHion personal blog visual standard; preserve the existing constellation menu, links and animations. */
+(function(){
+ "use strict";
+ const personal=new Set(["hhcenter","hhsell","hhscrap","hhreadwrite","hhchef","hh-movement","hhlanguage","hhdrawing","hhplaysing","hhcoding","hhmathscience","hhsewing","hhchoom","hhtravel0","hh-hub","hhziz","hhflowmap","hhlearnrun","hhaloneortogether","hh-ai","hhprayer","hhtoday","hhyesterday","hhtomorrow","hhfavorite"]);
+ if(!personal.has(location.hostname.toLowerCase().split(".")[0]))return;
+ function apply(){
+   document.documentElement.classList.add("hh-personal-standard");
+   let vp=document.querySelector('meta[name="viewport"]');if(!vp){vp=document.createElement("meta");vp.name="viewport";document.head.append(vp)}vp.content="width=device-width, initial-scale=1";
+   if(!document.getElementById("hh-personal-standard-css")){
+     const st=document.createElement("style");st.id="hh-personal-standard-css";st.textContent=`
+       html.hh-personal-standard #Blog1 h2.date-header,html.hh-personal-standard #Blog1 h2.date-header span{background:none!important;background-image:none!important;color:#222!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+       html.hh-personal-standard #Blog1 h2.date-header span{padding:0!important;font-family:inherit!important}
+       html.hh-personal-standard #Blog1 .blog-posts .date-outer~.date-outer>h2.date-header{padding-top:16px!important}
+       html.hh-personal-standard #Blog1 .post-footer{background:#fafafa!important;border-bottom:1px solid #fafafa!important;line-height:1.6!important;box-shadow:none!important}
+       html.hh-personal-standard #Blog1 .comment-link,html.hh-personal-standard #Blog1 #comments,html.hh-personal-standard #Blog1 #comments h4{color:#777!important;font-size:13px!important;font-family:inherit!important;font-weight:400!important}
+       html.hh-personal-standard #Blog1 .hh-personal-post-divider{border-bottom:1px dotted #ccc!important;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1!important}
+       html.hh-personal-standard #blog-pager{background:none!important;border:0!important;font-family:inherit!important;font-size:13px!important}
+       html.hh-personal-standard #blog-pager a{color:#777!important;text-decoration:none!important}
+       html.hh-personal-standard #blog-pager a:hover{text-decoration:underline!important}
+       html.hh-personal-standard #blog-pager .home-link{display:none!important}
+       html.hh-personal-standard .footer-outer{border-top:0!important}
+       html.hh-personal-standard .footer-inner,html.hh-personal-standard .widget.Attribution .widget-content,html.hh-personal-standard #Blog1 .feed-links{font-family:inherit!important;font-size:12px!important;color:#888!important;text-align:center!important}
+       html.hh-personal-standard .widget.Attribution a{color:#777!important}
+       html.hh-personal-standard .widget.Attribution .hh-personal-subscribe{display:inline;font:inherit!important;color:#777;text-decoration:none;white-space:nowrap;margin-left:8px}
+       html.hh-personal-standard .widget.Attribution .hh-personal-subscribe:hover{text-decoration:underline}
+       html.hh-personal-standard:has(.hh-personal-subscribe) #Blog1 .blog-feeds{display:none!important}
+       html.hh-personal-standard .widget.ContactForm,html.hh-personal-standard .widget.BlogSearch{width:90%!important;max-width:none!important;box-sizing:border-box!important;margin:24px auto!important;padding:0!important}
+       html.hh-personal-standard .widget.BlogSearch>.title{display:none!important}
+       html.hh-personal-standard .widget.ContactForm :is(.contact-form-widget,.form,form),html.hh-personal-standard .widget.BlogSearch :is(.widget-content,form,table.gsc-search-box){width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important}
+       html.hh-personal-standard .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message),html.hh-personal-standard .widget.BlogSearch input.gsc-input{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;border:1px solid #f5f5f5!important;background:#f5f5f5!important;color:#222!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:10px!important;font-family:inherit!important;margin-left:0!important;margin-right:0!important}
+       html.hh-personal-standard .widget.ContactForm textarea.contact-form-email-message{min-height:130px;resize:vertical}
+       html.hh-personal-standard .widget.BlogSearch table.gsc-search-box,html.hh-personal-standard .widget.BlogSearch tbody,html.hh-personal-standard .widget.BlogSearch tr{display:flex!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;border-spacing:0!important}
+       html.hh-personal-standard .widget.BlogSearch td.gsc-input{flex:1 1 0!important;min-width:0!important;padding:0 6px 0 0!important}
+       html.hh-personal-standard .widget.BlogSearch td.gsc-search-button{flex:0 0 62px!important;width:62px!important;padding:0!important}
+       html.hh-personal-standard .widget.BlogSearch input.gsc-input{height:30px!important;margin:0!important}
+       html.hh-personal-standard .widget.ContactForm .contact-form-button-submit,html.hh-personal-standard .widget.BlogSearch input.gsc-search-button{width:82px!important;min-width:82px!important;max-width:82px!important;height:30px!important;min-height:30px!important;line-height:28px!important;padding:0 8px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin:0!important;cursor:pointer}
+       html.hh-personal-standard .widget.BlogSearch input.gsc-search-button{width:62px!important;min-width:62px!important;max-width:62px!important;padding:0 4px!important}
+       html.hh-personal-standard .widget.ContactForm .contact-form-button-submit:hover,html.hh-personal-standard .widget.BlogSearch input.gsc-search-button:hover{background:#444!important;border-color:#444!important}
+       html.hh-personal-standard :is(.widget.ContactForm input,.widget.ContactForm textarea,.widget.BlogSearch input):focus-visible{outline:1px solid #777!important;outline-offset:2px}
+       @media (min-width:721px) and (pointer:fine), (min-width:721px) and (pointer:none), (min-width:721px) and (aspect-ratio > 2/3){
+         html.hh-personal-standard body{width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
+         html.hh-personal-standard .content-outer{width:100%!important;max-width:1500px!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+         html.hh-personal-standard .content-inner{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;padding-left:clamp(22px,5vw,82px)!important;padding-right:clamp(22px,5vw,82px)!important}
+         html.hh-personal-standard .main-outer,html.hh-personal-standard .region-inner{max-width:100%!important;min-width:0!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+       }
+       @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
+         html.hh-personal-standard,html.hh-personal-standard body{width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+         html.hh-personal-standard body{font-size:15px!important;line-height:1.65!important}
+         html.hh-personal-standard .content-outer,html.hh-personal-standard .content-fauxcolumn-outer,html.hh-personal-standard .main-outer,html.hh-personal-standard .region-inner{width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+         html.hh-personal-standard .content-inner{padding-left:18px!important;padding-right:18px!important;box-sizing:border-box!important}
+         html.hh-personal-standard .main-inner .columns,html.hh-personal-standard .main-inner .columns-inner{width:100%!important;max-width:100%!important;min-width:0!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+         html.hh-personal-standard .main-inner :is(.column-center-outer,.column-right-outer,.column-left-outer){float:none!important;clear:both!important;width:100%!important;max-width:100%!important;min-width:0!important;left:auto!important;right:auto!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+         html.hh-personal-standard .main-inner :is(.column-center-inner,.column-right-inner,.column-left-inner,#main,.sidebar){width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+         html.hh-personal-standard .main-inner :is(.fauxcolumn-center-outer,.fauxcolumn-right-outer,.fauxcolumn-left-outer){display:none!important}
+         html.hh-personal-standard #Blog1 .post-body{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-wrap:anywhere!important;font-size:15px!important;line-height:1.65!important}
+         html.hh-personal-standard #Blog1 .post-body div:has(>table),html.hh-personal-standard #Blog1 .post-body .Fv6NCb,html.hh-personal-standard #Blog1 .post-body div[style*="overflow-x: auto"]{max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important}
+         html.hh-personal-standard #Blog1 .post-body img,html.hh-personal-standard #Blog1 .post-body iframe{max-width:100%!important;height:auto!important;box-sizing:border-box!important}
+         html.hh-personal-standard #Blog1 .post-body .separator:has(>a:only-child>img){width:100%!important;margin-left:0!important;margin-right:0!important}
+         html.hh-personal-standard #Blog1 .post-body .separator>a:only-child:has(>img){display:block!important;margin:0!important;text-align:center!important}
+         html.hh-personal-standard #Blog1 h3.post-title,html.hh-personal-standard #Blog1 h3.post-title a{font-size:18px!important}
+         html.hh-personal-standard #Blog1 h2.date-header,html.hh-personal-standard #Blog1 h2.date-header span{font-size:13px!important}
+         html.hh-personal-standard .footer-inner,html.hh-personal-standard .widget.Attribution .widget-content{font-size:13px!important}
+         html.hh-personal-standard .widget.ContactForm form,html.hh-personal-standard .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message),html.hh-personal-standard .widget.BlogSearch input.gsc-input{font-size:15px!important}
+         html.hh-personal-standard .widget.ContactForm .contact-form-button-submit,html.hh-personal-standard .widget.BlogSearch input.gsc-search-button{font-size:13px!important}
+         html.hh-personal-standard #sidebar-right-1 font[style*="vmin"]{font-size:14px!important}
+       }
+     `;document.head.append(st);
+   }
+   const posts=Array.from(document.querySelectorAll("#Blog1 .blog-posts .post-outer"));posts.forEach((p,i)=>p.classList.toggle("hh-personal-post-divider",i<posts.length-1));
+   document.querySelectorAll(".widget.BlogSearch input.gsc-search-button[type=submit]").forEach(b=>{b.value="SEARCH"});
+   const strings={"이름":"Name","이메일":"Email","메시지":"Message"};
+   document.querySelectorAll(".widget.ContactForm form").forEach(form=>{if(form.dataset.hhPersonalStyled)return;const walker=document.createTreeWalker(form,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){const k=n.nodeValue.trim();if(Object.prototype.hasOwnProperty.call(strings,k))n.nodeValue=n.nodeValue.replace(k,strings[k])}const b=form.querySelector(".contact-form-button-submit");if(b){if(b.tagName==="INPUT")b.value="SEND";else b.textContent="SEND"}form.dataset.hhPersonalStyled="1"});
+   const attribution=document.querySelector("#Attribution1 .widget-content,.widget.Attribution .widget-content");
+   const feed=document.querySelector("#Blog1 .blog-feeds a.feed-link,#Blog1 .feed-links a[type='application/atom+xml']");
+   const postsFeed=document.querySelector('link[rel="alternate"][type="application/atom+xml"][href*="/feeds/posts/default"]');
+   if(attribution&&(feed||postsFeed)&&!attribution.querySelector(".hh-personal-subscribe")){
+     const link=feed?feed.cloneNode(true):document.createElement("a");if(postsFeed)link.href=postsFeed.href;link.textContent="Subscribe";link.className="hh-personal-subscribe";link.target="_blank";link.rel="noopener noreferrer";attribution.append(" ",link);
+   }
+   const pager=document.querySelector("#Blog1 #blog-pager");if(pager&&!pager.querySelector("a:not(.home-link)"))pager.style.display="none";
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+ window.addEventListener("load",apply,{once:true});
 })();
