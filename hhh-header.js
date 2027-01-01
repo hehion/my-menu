@@ -1,4 +1,4 @@
-/* 20270102_014746_hhh-header.js */
+/* 20270102_015117_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -353,7 +353,7 @@
         .hhh-shared-header .hhh-shared-brand:hover .hhh-shared-light{ text-decoration:underline!important;text-decoration-color:currentColor!important;text-underline-offset:4px;text-decoration-thickness:1px }
         #blog-pager .home-link{display:none!important}
         .widget.Attribution .hhh-subscribe{display:inline;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;color:#777;text-decoration:none;white-space:nowrap;margin-left:8px}
-        .widget.Attribution .hhh-subscribe:hover{text-decoration:underline}
+        .widget.Attribution .hhh-subscribe:hover{text-decoration:none!important}
         @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
           #Blog1 .post-body .separator:has(>a:only-child>img),
           #Blog1 .post-body .separator:has(>img:only-child){width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
@@ -828,10 +828,10 @@
     if(!document.getElementById("hhh-subscribe-glow")){
       const style=document.createElement("style");style.id="hhh-subscribe-glow";
       style.textContent=`
-      .widget.Attribution .hhh-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b6b6b6;transition:color .25s,text-shadow .25s}
-      .widget.Attribution .hhh-subscribe:hover,.widget.Attribution .hhh-subscribe:focus-visible{color:#315e90!important;text-shadow:0 0 6px rgba(79,141,195,.4)}
+      .widget.Attribution .hhh-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:none!important;transition:color .25s,text-shadow .25s}
+      .widget.Attribution .hhh-subscribe:hover,.widget.Attribution .hhh-subscribe:focus-visible{color:#2876bc!important;text-shadow:none}
       .widget.Attribution .hhh-subscribe.hh-subscribe-glow-active{animation:hhh-subscribe-glint 2.35s ease-in-out infinite}
-      @keyframes hhh-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#315e90;text-shadow:0 0 4px rgba(103,165,219,.63),0 0 10px rgba(103,165,219,.32)}}
+      @keyframes hhh-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#2876bc;text-shadow:none}}
       @media(prefers-reduced-motion:reduce){.widget.Attribution .hhh-subscribe{animation:none!important;transition:none!important}}
       `;document.head.append(style);
     }

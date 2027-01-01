@@ -1,4 +1,4 @@
-/* 20270102_014746_menu.js */
+/* 20270102_015117_menu.js */
 (function() {
   const menuHTML = `
 
@@ -837,7 +837,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
        html.hh-personal-standard .footer-inner,html.hh-personal-standard .widget.Attribution .widget-content,html.hh-personal-standard #Blog1 .feed-links{font-family:inherit!important;font-size:12px!important;color:#888!important;text-align:center!important}
        html.hh-personal-standard .widget.Attribution a{color:#777!important}
        html.hh-personal-standard .widget.Attribution .hh-personal-subscribe{display:inline;font:inherit!important;color:#777;text-decoration:none;white-space:nowrap;margin-left:8px}
-       html.hh-personal-standard .widget.Attribution .hh-personal-subscribe:hover{text-decoration:underline}
+       html.hh-personal-standard .widget.Attribution .hh-personal-subscribe:hover{text-decoration:none!important}
        html.hh-personal-standard:has(.hh-personal-subscribe) #Blog1 .blog-feeds{display:none!important}
        html.hh-personal-standard .widget.ContactForm,html.hh-personal-standard .widget.BlogSearch{width:90%!important;max-width:none!important;box-sizing:border-box!important;margin:24px auto!important;padding:0!important}
        html.hh-personal-standard .widget.BlogSearch>.title{display:none!important}
@@ -996,10 +996,10 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
     if(!document.getElementById("hh-personal-subscribe-glow")){
       const style=document.createElement("style");style.id="hh-personal-subscribe-glow";
       style.textContent=`
-      html.hh-personal-standard .widget.Attribution .hh-personal-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b6b6b6;transition:color .25s,text-shadow .25s}
-      .widget.Attribution .hh-personal-subscribe:hover,.widget.Attribution .hh-personal-subscribe:focus-visible{color:#315e90!important;text-shadow:0 0 6px rgba(79,141,195,.4)}
+      html.hh-personal-standard .widget.Attribution .hh-personal-subscribe{background:transparent!important;color:#333;font-weight:600!important;text-decoration:none!important;transition:color .25s,text-shadow .25s}
+      .widget.Attribution .hh-personal-subscribe:hover,.widget.Attribution .hh-personal-subscribe:focus-visible{color:#2876bc!important;text-shadow:none}
       .widget.Attribution .hh-personal-subscribe.hh-subscribe-glow-active{animation:hh-personal-subscribe-glint 2.35s ease-in-out infinite}
-      @keyframes hh-personal-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#315e90;text-shadow:0 0 4px rgba(103,165,219,.63),0 0 10px rgba(103,165,219,.32)}}
+      @keyframes hh-personal-subscribe-glint{0%,100%{color:#333;text-shadow:none}48%{color:#2876bc;text-shadow:none}}
       @media(prefers-reduced-motion:reduce){.widget.Attribution .hh-personal-subscribe{animation:none!important;transition:none!important}}
       `;document.head.append(style);
     }
