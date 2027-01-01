@@ -1,4 +1,4 @@
-/* 20270102_024028_menu.js */
+/* 20270102_024424_menu.js */
 (function() {
   const menuHTML = `
 
@@ -216,6 +216,22 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
   background:transparent; color:#111; padding:9px 15px; cursor:pointer; font-family:inherit;
 }
 @media (max-width:768px) { .hh-contact-card { max-width:calc(100vw - 30px); transform:none; } }
+@media (max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3) {
+ .hh-contact-card{width:112px;min-width:0;max-width:calc(100vw - 24px);bottom:12px;right:12px;transform:none;line-height:1.35}
+ .hh-contact-card:has(.hh-contact-details[open]){width:158px}
+ .hh-contact-card .hh-identity{padding:7px 5px}
+ .hh-contact-card .hh-name{font-size:13px;line-height:1.3;white-space:nowrap}
+ .hh-contact-card .hh-contact-details summary{min-height:30px;padding:0 4px}
+ .hh-contact-card .hh-contact-content{padding:6px 5px;max-height:48vh}
+ .hh-contact-card .hh-contact-content .hh-email{font-size:12px;line-height:1.4;padding:0 1px 4px;overflow-wrap:anywhere}
+ .hh-contact-card .hh-contact-content .hh-contact-divider{margin:5px 2px}
+ .hh-contact-card .hh-contact-content .hh-social-links{font-size:12px;line-height:1.4;padding:2px 1px!important;gap:3px 5px}
+ .hh-contact-card .hh-contact-content .hh-social-links a,.hh-contact-card .hh-business a,.hh-contact-card .hh-brand-name,.hh-contact-card .hh-business{font-size:12px;line-height:1.4}
+ .hh-contact-card .hh-contact-content .hh-business{padding:3px 1px}
+ .hh-contact-card .divider{margin:0 2px}
+ .hh-contact-card .hh-brand-name{margin-top:3px}
+ .hh-contact-card .hh-integrated-top{font-size:12px;line-height:1.25;padding:6px 5px}
+}
 </style>
 
 <canvas id="hhMenuCanvas"></canvas>
