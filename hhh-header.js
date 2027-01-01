@@ -221,3 +221,61 @@
     document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
 })();
+
+/* HHH common scroll-to-top button; visual circle 28px, touch target 44px. */
+(function () {
+  "use strict";
+  const sites = new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
+  if (!sites.has(location.hostname.toLowerCase().split(".")[0])) return;
+  function init() {
+    if (document.getElementById("hhh-back-to-top")) return;
+    const style = document.createElement("style");
+    style.id = "hhh-back-to-top-css";
+    style.textContent = `
+      #hhh-back-to-top {
+        position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+        z-index:9990;width:44px;height:44px;padding:0;margin:0;
+        background:transparent;border:0;box-shadow:none;cursor:pointer;
+        display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;
+        transition:opacity .18s ease,visibility .18s ease;
+      }
+      #hhh-back-to-top.is-visible {opacity:1;visibility:visible;pointer-events:auto}
+      #hhh-back-to-top .hhh-top-circle {
+        position:relative;display:block;box-sizing:border-box;width:28px;height:28px;
+        border:1px solid rgba(80,80,80,.25);border-radius:50%;
+        background:rgba(255,255,255,.72);color:#333;
+      }
+      #hhh-back-to-top .hhh-top-circle::before {
+        content:"";position:absolute;width:1px;height:13px;background:currentColor;
+        top:7px;left:50%;transform:translateX(-50%);
+      }
+      #hhh-back-to-top .hhh-top-circle::after {
+        content:"";position:absolute;top:7px;left:50%;
+        width:7px;height:7px;border-top:1px solid currentColor;border-left:1px solid currentColor;
+        transform:translateX(-50%) rotate(45deg);box-sizing:border-box;
+      }
+      #hhh-back-to-top:focus-visible .hhh-top-circle {outline:2px solid #555;outline-offset:3px}
+      @media(prefers-reduced-motion:reduce){#hhh-back-to-top{transition:none}}
+    `;
+    document.head.appendChild(style);
+    const button = document.createElement("button");
+    button.id = "hhh-back-to-top";
+    button.type = "button";
+    button.setAttribute("aria-label","맨 위로 이동");
+    const circle = document.createElement("span");
+    circle.className = "hhh-top-circle";
+    circle.setAttribute("aria-hidden","true");
+    button.appendChild(circle);
+    document.body.appendChild(button);
+    function update() {
+      button.classList.toggle("is-visible", window.scrollY > 120);
+    }
+    button.addEventListener("click",function() {
+      window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+    window.addEventListener("scroll",update,{passive:true});
+    update();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+})();
