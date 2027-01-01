@@ -1,3 +1,4 @@
+/* 20270101_160847_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -464,6 +465,109 @@
      menu.append(summary,links);head.append(menu);
      links.addEventListener("click",function(e){if(e.target.closest("a"))menu.open=false});
    });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* HHH project detail masthead: match home; full-bleed primary image, keep body content intact. */
+(function(){
+ "use strict";
+ if(location.hostname.toLowerCase().split(".")[0]!=="hhharch" || location.pathname==="/")return;
+ function init(){
+   const project=document.getElementById("hhh-project");
+   if(!project)return;
+   const header=project.querySelector(".hhh-shared-header");
+   if(!header)return;
+   document.documentElement.classList.add("hhh-detail-masthead");
+   project.style.setProperty("--hhh-detail-blog-font",getComputedStyle(document.body).fontFamily);
+   const figure=project.querySelector("figure.hp-main");
+   if(figure && !project.querySelector(".hp-intro"))project.classList.add("hhh-detail-image-first");
+   if(!document.getElementById("hhh-detail-masthead-css")){
+     const style=document.createElement("style");style.id="hhh-detail-masthead-css";style.textContent=`
+       html.hhh-detail-masthead #hhh-project .hhh-shared-header{
+         position:fixed!important;top:0!important;left:0!important;right:0!important;
+         width:100%!important;max-width:none!important;height:76px!important;min-height:76px!important;
+         padding:0 max(clamp(22px,5vw,82px),calc((100vw - 1500px)/2 + clamp(22px,5vw,82px)))!important;
+         display:flex!important;align-items:center!important;justify-content:space-between!important;
+         gap:22px!important;background:#fff!important;border-bottom:1px solid #dedede!important;
+         font-family:var(--hhh-detail-blog-font,inherit)!important;box-sizing:border-box!important;z-index:9980!important;
+       }
+       html.hhh-detail-masthead #hhh-project .hhh-shared-brand{font-size:26px!important;font-weight:700!important;letter-spacing:-.055em!important;font-family:inherit!important;white-space:nowrap!important}
+       html.hhh-detail-masthead #hhh-project .hhh-shared-brand small{display:none!important}
+       html.hhh-detail-masthead #hhh-project .hhh-shared-nav{font-family:inherit!important;font-size:13px!important;letter-spacing:.035em!important;font-weight:600!important;gap:clamp(17px,2.5vw,40px)!important;margin:0!important}
+       html.hhh-detail-masthead #hhh-project .hhh-shared-personal{padding-left:0!important;border:0!important;opacity:.35}
+       html.hhh-detail-masthead #hhh-project{padding-top:var(--hhh-detail-pad-top,76px)!important}
+       html.hhh-detail-masthead #hhh-project.hhh-detail-image-first .hp-body{padding-top:var(--hhh-detail-image-top,0px)!important}
+       html.hhh-detail-masthead #hhh-project.hhh-detail-image-first figure.hp-main{margin-top:0!important}
+       html.hhh-detail-masthead #hhh-project figure.hp-main.hhh-full-bleed{
+         width:var(--hhh-detail-image-width,100%)!important;
+         max-width:none!important;margin-left:var(--hhh-detail-image-left,0px)!important;
+         margin-right:0!important;padding:0!important;background:transparent!important
+       }
+       html.hhh-detail-masthead #hhh-project figure.hp-main.hhh-full-bleed img{
+         display:block!important;width:100%!important;max-width:none!important;
+         height:auto!important;margin:0!important;padding:0!important;object-fit:contain!important;
+         border:0!important;box-shadow:none!important;background:transparent!important
+       }
+       @media(max-width:720px){
+         html.hhh-detail-masthead #hhh-project{padding-top:var(--hhh-detail-pad-top,61px)!important}
+         html.hhh-detail-masthead #hhh-project .hhh-shared-header{min-height:61px!important;height:61px!important;padding:0 18px!important;gap:0!important}
+         html.hhh-detail-masthead #hhh-project .hhh-shared-brand{font-size:24px!important}
+         html.hhh-detail-masthead #hhh-project .hhh-detail-menu-links{padding:12px 18px!important}
+       }
+     `;document.head.appendChild(style);
+   }
+   if(figure)figure.classList.add("hhh-full-bleed");
+   function align(){
+     const top=project.getBoundingClientRect().top+window.scrollY;
+     const remaining=header.getBoundingClientRect().height-top;
+     if(!Number.isFinite(remaining))return;
+     project.style.setProperty("--hhh-detail-pad-top",Math.max(0,remaining)+"px");
+     project.style.setProperty("--hhh-detail-image-top",Math.min(0,remaining)+"px");
+     if(figure){
+       figure.style.setProperty("--hhh-detail-image-left","0px");
+       const left=figure.getBoundingClientRect().left;
+       figure.style.setProperty("--hhh-detail-image-left",(-left)+"px");
+       figure.style.setProperty("--hhh-detail-image-width",document.documentElement.clientWidth+"px");
+     }
+   }
+   align();window.addEventListener("resize",align,{passive:true});
+   window.addEventListener("load",align,{once:true});
+   if("ResizeObserver" in window)new ResizeObserver(align).observe(header);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* HHH detail contact aligns to project metadata/body edges; native form unchanged. */
+(function(){
+ "use strict";
+ if(location.hostname.toLowerCase().split(".")[0]!=="hhharch"||location.pathname==="/")return;
+ function init(){
+   const project=document.getElementById("hhh-project");
+   const contact=document.querySelector("#ContactForm1");
+   if(!project||!contact)return;
+   const reference=project.querySelector(".hp-meta-list,.hp-meta,.hp-body")||project;
+   if(!document.getElementById("hhh-detail-contact-align-css")){
+     const st=document.createElement("style");st.id="hhh-detail-contact-align-css";st.textContent=`
+       html.hhh-detail-masthead #footer-1 #ContactForm1{
+         position:relative!important;width:var(--hhh-detail-contact-width,90%)!important;max-width:none!important;
+         box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important;
+         padding-left:0!important;padding-right:0!important
+       }
+     `;document.head.appendChild(st);
+   }
+   function align(){
+     const rect=reference.getBoundingClientRect(),cs=getComputedStyle(reference);
+     const left=rect.left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth||0);
+     const right=rect.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth||0);
+     if(!(right>left))return;
+     contact.style.setProperty("--hhh-detail-contact-width",(right-left)+"px");
+     contact.style.setProperty("left","0px","important");
+     contact.style.setProperty("left",(left-contact.getBoundingClientRect().left)+"px","important");
+   }
+   align();window.addEventListener("resize",align,{passive:true});
+   window.addEventListener("load",align,{once:true});
+   if("ResizeObserver" in window)new ResizeObserver(align).observe(reference);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
