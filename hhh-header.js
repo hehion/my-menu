@@ -1,4 +1,4 @@
-/* 20270102_010004_hhh-header.js */
+/* 20270102_010545_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -699,6 +699,21 @@
         html.hhh-arc-design .main-inner .columns-inner,html.hhh-arc-design .main-inner .column-center-outer,html.hhh-arc-design .main-inner .column-center-inner,html.hhh-arc-design #main,html.hhh-arc-design #Blog1,html.hhh-arc-design #Blog1 .post-body{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere}
         html.hhh-arc-design #Blog1 .post-body img,html.hhh-arc-design #Blog1 .post-body iframe{max-width:100%!important;height:auto!important}
       }
+
+      /* Date heading: no pill background, natural dark text. */
+      html.hhh-arc-design #Blog1 h2.date-header,html.hhh-arc-design #Blog1 h2.date-header span{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:#222!important}
+      html.hhh-arc-design #Blog1 h2.date-header span{padding:0!important;font-family:inherit!important}
+      /* Native Blogger search: visual match to Q fields and SEND button. */
+      html.hhh-arc-design .widget.BlogSearch{width:90%!important;max-width:none!important;box-sizing:border-box!important;margin:24px auto!important;padding:0!important}
+      html.hhh-arc-design .widget.BlogSearch>.title{display:none!important}
+      html.hhh-arc-design .widget.BlogSearch .widget-content,html.hhh-arc-design .widget.BlogSearch form,html.hhh-arc-design .widget.BlogSearch table.gsc-search-box{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-spacing:0!important;border-collapse:separate!important}
+      html.hhh-arc-design .widget.BlogSearch td.gsc-input{width:100%!important;padding:0 6px 0 0!important}
+      html.hhh-arc-design .widget.BlogSearch td.gsc-search-button{padding:0!important;vertical-align:middle!important}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-input{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:30px!important;box-sizing:border-box!important;margin:0!important;padding:10px!important;border-radius:0!important;border:1px solid #f5f5f5!important;background:#f5f5f5!important;color:#222!important;box-shadow:none!important;font-family:inherit!important}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-input:focus-visible{outline:1px solid #777!important;outline-offset:2px}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-search-button{min-width:82px!important;min-height:30px!important;height:30px!important;line-height:28px!important;padding:0 20px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin:0!important;cursor:pointer}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:hover{background:#444!important;border-color:#444!important}
+      html.hhh-arc-design .widget.BlogSearch input.gsc-search-button:focus-visible{outline:2px solid #777;outline-offset:3px}
       @media(max-width:900px){html.hhh-arc-design .hhh-arc-header .hhh-shared-nav{gap:15px!important}}
       @media(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3){
         html.hhh-arc-design{--hhh-arc-height:61px;--hhh-arc-side:18px}
