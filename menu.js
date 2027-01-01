@@ -1,4 +1,4 @@
-/* 20270102_024424_menu.js */
+/* 20270102_024731_menu.js */
 (function() {
   const menuHTML = `
 
@@ -916,7 +916,7 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
 }
      `;document.head.append(st);
    }
-   const posts=Array.from(document.querySelectorAll("#Blog1 .blog-posts .post-outer"));posts.forEach((p,i)=>p.classList.toggle("hh-personal-post-divider",i<posts.length-1));
+   const posts=Array.from(document.querySelectorAll("#Blog1 .blog-posts .post-outer"));posts.forEach(p=>p.classList.toggle("hh-personal-post-divider",!!p.querySelector(".post-footer")));
    document.querySelectorAll(".widget.BlogSearch input.gsc-search-button[type=submit]").forEach(b=>{b.value="SEARCH"});
    const strings={"이름":"Name","이메일":"Email","메시지":"Message"};
    document.querySelectorAll(".widget.ContactForm form").forEach(form=>{if(form.dataset.hhPersonalStyled)return;const walker=document.createTreeWalker(form,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){const k=n.nodeValue.trim();if(Object.prototype.hasOwnProperty.call(strings,k))n.nodeValue=n.nodeValue.replace(k,strings[k])}const b=form.querySelector(".contact-form-button-submit");if(b){if(b.tagName==="INPUT")b.value="SEND";else b.textContent="SEND"}form.dataset.hhPersonalStyled="1"});

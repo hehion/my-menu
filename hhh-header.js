@@ -1,4 +1,4 @@
-/* 20270102_024028_hhh-header.js */
+/* 20270102_024731_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -776,7 +776,7 @@
     document.body.prepend(head);
     // Keep existing post content and widgets; use the same dotted separator between posts only.
     const posts=Array.from(document.querySelectorAll("#Blog1 .blog-posts .post-outer"));
-    posts.slice(0,-1).forEach(p=>p.classList.add("hhh-arc-post-divider"));
+    posts.forEach(p=>p.classList.toggle("hhh-arc-post-divider",!!p.querySelector(".post-footer")));
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
@@ -882,6 +882,19 @@
   const style=document.createElement("style");style.id="hhh-mobile-type-frameless-images";
   style.textContent=`html.hhh-mobile-type #Blog1 .post-body img{padding:0!important;border:0!important;box-shadow:none!important;-webkit-box-shadow:none!important;background:transparent!important;background-image:none!important}`;
   document.head.append(style);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* Journal: repeat the same dotted separator beneath every post's comment footer. */
+(function(){
+ function init(){
+  if(location.hostname.toLowerCase().split(".")[0]!=="hhharch"||location.pathname!=="/")return;
+  if(document.getElementById("hhh-journal-footer-divider-css"))return;
+  const st=document.createElement("style");st.id="hhh-journal-footer-divider-css";
+  st.textContent=`html.hhh-reference-home #Blog1 .blog-posts .post-outer:has(.post-footer){border-bottom:1px dotted #ccc!important;border-image:repeating-linear-gradient(to right,#ccc 0 2px,transparent 2px 5px) 1!important}
+  html.hhh-reference-home #Blog1 .blog-posts .post-outer:has(.post-footer) .post{margin-bottom:16px!important}`;
+  document.head.append(st);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
