@@ -1,4 +1,4 @@
-/* 20270102_020753_hhh-header.js */
+/* 20270102_021222_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -822,6 +822,32 @@
     html.hhh-mobile-type #sidebar-right-1 .widget.BlogSearch :is(input.gsc-search-button,input.gsc-input){font-size:16px!important}
     html.hhh-mobile-type .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message){font-size:18px!important}
     html.hhh-mobile-type .widget.ContactForm .contact-form-button-submit{font-size:16px!important}
+    /* Main and project pages: stronger mobile reading scale. */
+    html.hhh-mobile-type #hhh-office-demo .hero-copy{font-size:20px!important;line-height:1.55!important}
+    html.hhh-mobile-type #hhh-office-demo :is(.section-name,.eyebrow){font-size:19px!important}
+    html.hhh-mobile-type #hhh-office-demo :is(.section-sub,.meta,.credit,.note){font-size:18px!important;line-height:1.5!important}
+    html.hhh-mobile-type #hhh-office-demo .project .title,html.hhh-mobile-type #hhh-office-demo .hero-project-info .title{font-size:23px!important;line-height:1.35!important}
+    html.hhh-mobile-type #hhh-office-demo .hero-project-info :is(.meta,.credit){font-size:18px!important;line-height:1.45!important}
+    html.hhh-mobile-type #hhh-office-demo :is(.research-copy,.about-body,.about-copy){font-size:20px!important;line-height:1.6!important}
+    html.hhh-mobile-type #hhh-office-demo .index-links a{font-size:19px!important}
+    html.hhh-mobile-type #hhh-office-demo .index-links small{font-size:17px!important}
+    html.hhh-mobile-type #hhh-project .hp-meta-list,html.hhh-mobile-type #hhh-project .hp-meta-list :is(dt,dd){font-size:19px!important;line-height:1.55!important;overflow-wrap:anywhere}
+    html.hhh-mobile-type #hhh-project .hp-meta-list>div{grid-template-columns:minmax(65px,auto) minmax(0,1fr)!important}
+    html.hhh-mobile-type #hhh-project .hp-body p{font-size:20px!important;line-height:1.7!important}
+    html.hhh-mobile-type #hhh-project figcaption{font-size:18px!important;line-height:1.5!important}
+    /* External blog reading scale matches personal blogs; project pages keep their larger type. */
+    html.hhh-mobile-type.hhh-shared-external body{font-size:16px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 .post-body,html.hhh-mobile-type.hhh-shared-external #Blog1 .post-body :is(p,li,td,th,blockquote){font-size:16px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 h3.post-title,html.hhh-mobile-type.hhh-shared-external #Blog1 h3.post-title a{font-size:19px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 .post-body :is(h1,h2){font-size:20px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 .post-body :is(h3,h4){font-size:18px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 :is(h2.date-header,h2.date-header span,.comment-link,.post-footer,#comments,#comments h4,#blog-pager),html.hhh-mobile-type.hhh-shared-external .footer-inner,html.hhh-mobile-type.hhh-shared-external #Attribution1 .widget-content{font-size:14px!important}
+    html.hhh-mobile-type.hhh-shared-external #sidebar-right-1 :is(.widget-content,.widget-content a,.widget-content li,.widget-content span,.widget-content label){font-size:15px!important}
+    html.hhh-mobile-type.hhh-shared-external #sidebar-right-1 :is(h2,h3,.title){font-size:16px!important}
+    html.hhh-mobile-type.hhh-shared-external #hhh-mobile-sidebar-menu>summary{font-size:15px!important}
+    html.hhh-mobile-type.hhh-shared-external .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message),html.hhh-mobile-type.hhh-shared-external .widget.BlogSearch input.gsc-input{font-size:16px!important}
+    html.hhh-mobile-type.hhh-shared-external .widget.ContactForm .contact-form-button-submit,html.hhh-mobile-type.hhh-shared-external .widget.BlogSearch input.gsc-search-button{font-size:14px!important}
+    html.hhh-mobile-type.hhh-shared-external #Blog1 .post-body .hhh-mobile-small-ink{font-size:15px!important}
 }
   `;document.documentElement.classList.add("hhh-mobile-type");document.head.append(style)
  }
@@ -874,7 +900,7 @@
       for(const e of root.querySelectorAll("div,span,font,small,p,b,strong,em,a,li,td,th,figcaption,label,summary")){
         if(e.closest("svg,canvas,button,[aria-hidden='true'],script,style,.hhh-arc-header")||!e.checkVisibility())continue;
         if(!Array.from(e.childNodes).some(n=>n.nodeType===3&&n.textContent.trim().length>1))continue;
-        if(parseFloat(getComputedStyle(e).fontSize)<16){e.classList.add("hhh-mobile-small-ink");if(parseFloat(getComputedStyle(e).fontSize)<16){if(!savedInline.has(e))savedInline.set(e,[e.style.getPropertyValue("font-size"),e.style.getPropertyPriority("font-size")]);e.style.setProperty("font-size","16px","important")}}
+        const minimum=document.documentElement.classList.contains("hhh-shared-external")?15:16;if(parseFloat(getComputedStyle(e).fontSize)<minimum){e.classList.add("hhh-mobile-small-ink");if(parseFloat(getComputedStyle(e).fontSize)<minimum){if(!savedInline.has(e))savedInline.set(e,[e.style.getPropertyValue("font-size"),e.style.getPropertyPriority("font-size")]);e.style.setProperty("font-size",minimum+"px","important")}}
       }
     }
   }
