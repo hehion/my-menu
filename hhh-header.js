@@ -1,4 +1,4 @@
-/* 20270102_024731_hhh-header.js */
+/* 20270102_034932_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -171,10 +171,11 @@
     const style = document.createElement("style");
     style.id = "hhh-mobile-sidebar-css";
     style.textContent = `@media (max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3) {
+  html.hhh-arc-design:has(#hhh-mobile-sidebar-menu) :is(.content-outer,.content-inner,.main-outer,.main-inner,.columns,.columns-inner,.column-center-outer,.column-center-inner,#main){overflow:visible!important;}
   #hhh-mobile-sidebar-menu {
-    position:sticky; top:0; z-index:20;
+    position:sticky; top:var(--hhh-arc-height,61px); z-index:9970;
     width:100%; max-width:100%; box-sizing:border-box;
-    margin:0 0 14px; background:#fff;
+    margin:0 0 14px; background:rgba(255,255,255,.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
     border-top:1px solid #ddd; border-bottom:1px solid #ddd;
   }
   #hhh-mobile-sidebar-menu > summary {
@@ -898,3 +899,6 @@
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* Unfolded touch display: keep body and sidebar balanced. */
+(function(){const apply=()=>{const el=document.createElement("style");el.textContent="@media (min-width:721px) and (max-width:1100px) and (pointer:coarse) and (min-aspect-ratio:2/3){html.hhh-arc-design{--hhh-arc-sidebar:clamp(180px,26vw,252px)!important}}";document.head.append(el)};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply()})();

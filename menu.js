@@ -1,4 +1,4 @@
-/* 20270102_031026_menu.js */
+/* 20270102_034932_menu.js */
 (function() {
   const menuHTML = `
 
@@ -952,10 +952,11 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
   }
   html.hh-personal-standard:has(#hh-personal-mobile-sidebar-menu) #navbar.no-items{display:none!important}
   
+  html.hh-personal-standard:has(#hh-personal-mobile-sidebar-menu) :is(.content-outer,.content-inner,.main-outer,.main-inner,.columns,.columns-inner,.column-center-outer,.column-center-inner,#main){overflow:visible!important;}
   #hh-personal-mobile-sidebar-menu {
-    position:sticky; top:100px; z-index:20;
+    position:sticky; top:100px; z-index:9970;
     width:100%; max-width:100%; box-sizing:border-box;
-    margin:0 0 14px; background:#fff;
+    margin:0 0 14px; background:rgba(255,255,255,.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
     border-top:1px solid #ddd; border-bottom:1px solid #ddd;
   }
   #hh-personal-mobile-sidebar-menu > summary {
@@ -1061,3 +1062,6 @@ body { padding-top: 85px !important; } /* 메뉴 하단 여백 확보를 위한 
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* Unfolded touch display: keep body and sidebar balanced. */
+(function(){const apply=()=>{const el=document.createElement("style");el.textContent="@media (min-width:721px) and (max-width:1100px) and (pointer:coarse) and (min-aspect-ratio:2/3){html.hh-personal-standard:has(.column-right-outer .widget){--hh-personal-sidebar:clamp(180px,26vw,252px)!important}}";document.head.append(el)};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply()})();
