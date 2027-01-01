@@ -28,7 +28,7 @@
     .hhh-shared-brand .hhh-shared-light{font-weight:400;color:#888;letter-spacing:0}
     .hhh-shared-brand small{display:block;color:#777;font-size:11px;font-weight:400;letter-spacing:.03em}
     .hhh-shared-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.08em}
-    .hhh-shared-nav .hhh-shared-personal{border-left:1px solid #ddd;padding-left:15px;color:inherit;font-weight:400;letter-spacing:0;opacity:.5}
+    .hhh-shared-nav .hhh-shared-personal{border-left:1px solid #ddd;padding-left:15px;color:inherit;font-weight:400;letter-spacing:0;opacity:.35}
     [data-hhh-header]{width:100%;max-width:1200px;margin:0 auto;padding:0 2%;box-sizing:border-box}
     html.hhh-shared-external .header-outer{display:none!important}
     html.hhh-shared-external #Blog1 #comments,html.hhh-shared-external #Blog1 #comments h4{font-family:Arial,"Malgun Gothic",sans-serif!important;color:#777!important;font-size:13px!important;font-weight:400!important}
@@ -91,7 +91,7 @@
     brand.className = "hhh-shared-brand";
     brand.href = HHH_HOME;
     const lastSpace = BRAND.bold.lastIndexOf(" ");
-    brand.appendChild(document.createTextNode(BRAND.bold.slice(0, lastSpace + 1)));
+    const dark = document.createElement("span"); dark.className = "hhh-shared-bold"; dark.appendChild(document.createTextNode(BRAND.bold.slice(0, lastSpace + 1)));
     const a = document.createElement("span");
     a.className = "hhh-shared-a";
     a.textContent = BRAND.bold.slice(lastSpace + 1);
@@ -100,7 +100,7 @@
     light.textContent = BRAND.light;
     const subtitle = document.createElement("small");
     subtitle.textContent = BRAND.subtitle;
-    brand.append(a, light, subtitle);
+    dark.appendChild(a); brand.append(dark, light, subtitle);
     const nav = document.createElement("nav");
     nav.className = "hhh-shared-nav";
     nav.setAttribute("aria-label", "HHH architects menu");
@@ -293,7 +293,7 @@
     .widget.ContactForm input.contact-form-name,.widget.ContactForm input.contact-form-email,.widget.ContactForm textarea.contact-form-email-message{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;border:1px solid #f5f5f5!important;background:#f5f5f5!important;color:#222!important;box-shadow:none!important;font-family:inherit!important;padding:10px!important}
     .widget.ContactForm textarea.contact-form-email-message{min-height:130px;resize:vertical}
     .widget.ContactForm :is(input.contact-form-name,input.contact-form-email,textarea.contact-form-email-message):focus-visible{outline:1px solid #777!important;outline-offset:2px}
-    .widget.ContactForm .contact-form-button-submit{min-width:82px;min-height:36px;padding:8px 20px!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin-left:0!important;cursor:pointer}
+    .widget.ContactForm .contact-form-button-submit{min-width:82px;min-height:30px!important;height:30px!important;line-height:28px!important;padding:0 20px!important;text-align:center!important;vertical-align:middle!important;box-sizing:border-box!important;appearance:none!important;background:#333!important;background-image:none!important;border:1px solid #333!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font-family:inherit!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;margin-left:0!important;cursor:pointer}
     .widget.ContactForm .contact-form-button-submit:hover{background:#444!important;border-color:#444!important}
     .widget.ContactForm .contact-form-button-submit:focus-visible{outline:2px solid #777;outline-offset:3px}
     .widget.ContactForm .contact-form-button-submit:disabled{opacity:.6;cursor:default}
@@ -327,4 +327,59 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});
   else apply();
   window.addEventListener("load",apply,{once:true});
+})();
+
+/* HHH shared refinements v7: logo hover, mobile post image alignment, native feed footer. */
+(function(){
+  "use strict";
+  const sites=new Set(["hhharch","hharchug","hharchdesign","hharchlesson","hharchstudy","hharchelements","hhinnc","hhincs","hh-test0"]);
+  if(!sites.has(location.hostname.toLowerCase().split(".")[0]))return;
+  function init(){
+    if(!document.getElementById("hhh-shared-refinements-css")){
+      const style=document.createElement("style");
+      style.id="hhh-shared-refinements-css";
+      style.textContent=`
+        .hhh-shared-header .hhh-shared-brand:hover{ text-decoration:none!important }
+        .hhh-shared-header .hhh-shared-brand:hover .hhh-shared-bold{ text-decoration:underline!important;text-decoration-color:currentColor!important;text-underline-offset:4px;text-decoration-thickness:1px }
+        .hhh-shared-header .hhh-shared-brand:hover .hhh-shared-light{ text-decoration:underline!important;text-decoration-color:currentColor!important;text-underline-offset:4px;text-decoration-thickness:1px }
+        #blog-pager .home-link{display:none!important}
+        .widget.Attribution .hhh-subscribe{display:inline;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;color:#777;text-decoration:none;white-space:nowrap;margin-left:8px}
+        .widget.Attribution .hhh-subscribe:hover{text-decoration:underline}
+        @media(max-width:720px){
+          #Blog1 .post-body .separator:has(>a:only-child>img),
+          #Blog1 .post-body .separator:has(>img:only-child){width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
+          #Blog1 .post-body .separator>a:only-child:has(>img){display:block!important;float:none!important;margin-left:0!important;margin-right:0!important;padding:0!important;max-width:100%!important;text-align:center!important}
+          #Blog1 .post-body .separator>a:only-child>img,
+          #Blog1 .post-body .separator>img:only-child,
+          #Blog1 .post-body p>img:only-child{display:block!important;max-width:100%!important;height:auto!important;margin-left:auto!important;margin-right:auto!important;float:none!important;box-sizing:border-box!important}
+          #Blog1 .post-body img{max-width:100%!important;height:auto!important;box-sizing:border-box!important}
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    const attribution=document.querySelector("#Attribution1 .widget-content,.widget.Attribution .widget-content");
+    const feed=document.querySelector("#Blog1 .blog-feeds a.feed-link,#Blog1 .feed-links a[type='application/atom+xml']");
+    const postsFeed=document.querySelector('link[rel="alternate"][type="application/atom+xml"][href*="/feeds/posts/default"]');
+    if(attribution && (feed || postsFeed)){
+      if(!attribution.querySelector(".hhh-subscribe")){
+        const link=feed ? feed.cloneNode(true) : document.createElement("a");
+        if(postsFeed)link.href=postsFeed.href;
+        link.textContent="Subscribe";
+        link.className="hhh-subscribe";
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        attribution.appendChild(document.createTextNode(" "));
+        attribution.appendChild(link);
+      }
+      if(feed){
+        const old=feed.closest(".blog-feeds,.feed-links");
+        if(old)old.style.display="none";
+      }
+    }
+    const pager=document.querySelector("#Blog1 #blog-pager");
+    if(pager&&!pager.querySelector("a:not(.home-link)"))pager.style.display="none";
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+  window.addEventListener("load",init,{once:true});
 })();
