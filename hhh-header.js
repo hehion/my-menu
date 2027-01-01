@@ -1,4 +1,4 @@
-/* 20270101_165241_hhh-header.js */
+/* 20270101_165329_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -631,4 +631,28 @@
   if("ResizeObserver" in window)new ResizeObserver(schedule).observe(header);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* HHH home: use the shared mobile breakpoint for the existing gadget styles.
+   No replacement of the home gadget or content is required. */
+(function(){
+ "use strict";
+ if(location.hostname.toLowerCase().split(".")[0]!=="hhharch"||location.pathname!=="/")return;
+ const mobile="(max-width:720px), (pointer:coarse) and (max-aspect-ratio:2/3)";
+ const desktop="(min-width:721px) and (pointer:fine), (min-width:721px) and (pointer:none), (min-width:721px) and (aspect-ratio > 2/3)";
+ function apply(){
+  if(!document.getElementById("hhh-office-demo"))return;
+  for(const style of document.querySelectorAll("style")){
+   const source=style.textContent;
+   if(!source.includes("hhh-office-demo")&&!source.includes("hhh-reference-home"))continue;
+   if(!style.sheet)continue;
+   for(const rule of style.sheet.cssRules){
+    if(rule.type!==CSSRule.MEDIA_RULE)continue;
+    const condition=rule.media.mediaText.replace(/\s+/g,"").toLowerCase();
+    if(condition==="(max-width:720px)")rule.media.mediaText=mobile;
+    else if(condition==="(min-width:721px)")rule.media.mediaText=desktop;
+   }
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 })();
