@@ -1,4 +1,4 @@
-/* 20270102_140725_hhh-header.js */
+/* 20270102_141141_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -558,6 +558,16 @@
    const map=document.querySelector("#hhh-contact-location");
    const footerTable=map&&map.closest("table.section-columns.columns-2");
    const twoColumn=!!(footerTable&&contact&&footerTable.contains(contact)&&map.closest("td")!==contact.closest("td"));
+   if(!home&&project){
+     if(twoColumn){
+       footerTable.style.setProperty("display","none","important");
+     }else{
+       const mapWidget=map&&map.closest(".widget");
+       if(mapWidget)mapWidget.style.setProperty("display","none","important");
+       if(contact)contact.style.setProperty("display","none","important");
+     }
+     return;
+   }
    if(!contact||(!home&&!project)||(home&&!twoColumn))return;
    const reference=home?document.querySelector("#hhh-office-demo .container"):(project.querySelector(".hp-meta-list,.hp-meta,.hp-body")||project);
    if(!reference)return;
