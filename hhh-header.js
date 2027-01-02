@@ -1,4 +1,4 @@
-/* 20270102_140221_hhh-header.js */
+/* 20270102_140725_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -547,37 +547,39 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 
-/* HHH detail contact aligns to project metadata/body edges; native form unchanged. */
+/* HHH home and detail: common footer alignment; native form unchanged. */
 (function(){
  "use strict";
- if(location.hostname.toLowerCase().split(".")[0]!=="hhharch"||location.pathname==="/")return;
+ if(location.hostname.toLowerCase().split(".")[0]!=="hhharch")return;
+ const home=location.pathname==="/";
  function init(){
    const project=document.getElementById("hhh-project");
    const contact=document.querySelector("#ContactForm1");
    const map=document.querySelector("#hhh-contact-location");
    const footerTable=map&&map.closest("table.section-columns.columns-2");
    const twoColumn=!!(footerTable&&contact&&footerTable.contains(contact)&&map.closest("td")!==contact.closest("td"));
-   if(!project||!contact)return;
-   const reference=project.querySelector(".hp-meta-list,.hp-meta,.hp-body")||project;
+   if(!contact||(!home&&!project)||(home&&!twoColumn))return;
+   const reference=home?document.querySelector("#hhh-office-demo .container"):(project.querySelector(".hp-meta-list,.hp-meta,.hp-body")||project);
+   if(!reference)return;
    if(twoColumn){
      footerTable.classList.add("hhh-detail-contact-two-column");
      if(!document.getElementById("hhh-detail-contact-two-column-css")){
        const style=document.createElement("style");
        style.id="hhh-detail-contact-two-column-css";
        style.textContent=`
-         html.hhh-detail-masthead .hhh-detail-contact-two-column{width:var(--hhh-detail-footer-width,100%)!important;max-width:100%!important;table-layout:fixed;position:relative;margin:0 auto!important;box-sizing:border-box!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column td.columns-cell{width:50%!important;vertical-align:top!important;box-sizing:border-box!important;padding:0!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column #footer-2-1{margin:0 22px 0 0!important;padding:0!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column #footer-2-2{margin:0 0 0 22px!important;padding:0!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location),html.hhh-detail-masthead .hhh-detail-contact-two-column #ContactForm1{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;left:0!important;box-sizing:border-box!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location)>h2.title,html.hhh-detail-masthead .hhh-detail-contact-two-column #ContactForm1>h2.title{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;line-height:normal!important;text-transform:uppercase!important;color:#666!important;margin:0 0 13px!important;padding:0!important}
-         html.hhh-detail-masthead .hhh-detail-contact-two-column #hhh-contact-location{width:100%!important;max-width:100%!important;min-width:0!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column{width:var(--hhh-detail-footer-width,100%)!important;max-width:100%!important;table-layout:fixed;position:relative;margin:0 auto!important;box-sizing:border-box!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column td.columns-cell{width:50%!important;vertical-align:top!important;box-sizing:border-box!important;padding:0!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #footer-2-1{margin:0 22px 0 0!important;padding:0!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #footer-2-2{margin:0 0 0 22px!important;padding:0!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location),html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #ContactForm1{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;left:0!important;box-sizing:border-box!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location)>h2.title,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #ContactForm1>h2.title{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;line-height:normal!important;text-transform:uppercase!important;color:#666!important;margin:0 0 13px!important;padding:0!important}
+         html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #hhh-contact-location{width:100%!important;max-width:100%!important;min-width:0!important}
          @media(max-width:720px){
-           html.hhh-detail-masthead .hhh-detail-contact-two-column,html.hhh-detail-masthead .hhh-detail-contact-two-column>tbody,html.hhh-detail-masthead .hhh-detail-contact-two-column>tbody>tr,html.hhh-detail-masthead .hhh-detail-contact-two-column td.columns-cell{display:block!important}
-           html.hhh-detail-masthead .hhh-detail-contact-two-column td.columns-cell{width:100%!important}
-           html.hhh-detail-masthead .hhh-detail-contact-two-column #footer-2-1{margin:0!important}
-           html.hhh-detail-masthead .hhh-detail-contact-two-column #footer-2-2{margin:28px 0 0!important}
-           html.hhh-detail-masthead .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location)>h2.title,html.hhh-detail-masthead .hhh-detail-contact-two-column #ContactForm1>h2.title{font-size:14px!important}
+           html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column>tbody,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column>tbody>tr,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column td.columns-cell{display:block!important}
+           html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column td.columns-cell{width:100%!important}
+           html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #footer-2-1{margin:0!important}
+           html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #footer-2-2{margin:28px 0 0!important}
+           html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location)>h2.title,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #ContactForm1>h2.title{font-size:14px!important}
          }
        `;document.head.appendChild(style);
      }
@@ -608,7 +610,7 @@
      contact.style.setProperty("left","0px","important");
      contact.style.setProperty("left",(left-contact.getBoundingClientRect().left)+"px","important");
    }
-   align();window.addEventListener("resize",align,{passive:true});
+   align();requestAnimationFrame(align);window.addEventListener("resize",align,{passive:true});
    window.addEventListener("load",align,{once:true});
    if("ResizeObserver" in window)new ResizeObserver(align).observe(reference);
  }
