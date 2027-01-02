@@ -1,4 +1,4 @@
-/* 20270102_141141_hhh-header.js */
+/* 20270102_141523_hhh-header.js */
 /* HHH architects common header — deployment file: hhh-header.js
    2027-01-01. Change the brand and NAV config here, not in individual blogs.
    Existing personal menu.js and sitemap.js are intentionally not changed. */
@@ -584,7 +584,7 @@
          html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location),html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #ContactForm1{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;left:0!important;box-sizing:border-box!important}
          html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #HTML2:has(#hhh-contact-location)>h2.title,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #ContactForm1>h2.title{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;line-height:normal!important;text-transform:uppercase!important;color:#666!important;margin:0 0 13px!important;padding:0!important}
          html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #hhh-contact-location{width:100%!important;max-width:100%!important;min-width:0!important}
-         @media(max-width:720px){
+         @media(max-width:599px), (max-width:720px) and (max-aspect-ratio:3/4){
            html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column>tbody,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column>tbody>tr,html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column td.columns-cell{display:block!important}
            html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column td.columns-cell{width:100%!important}
            html:is(.hhh-detail-masthead,.hhh-reference-home) .hhh-detail-contact-two-column #footer-2-1{margin:0!important}
@@ -614,6 +614,20 @@
        footerTable.style.setProperty("--hhh-detail-footer-width",(right-left)+"px");
        footerTable.style.setProperty("left","0px","important");
        footerTable.style.setProperty("left",(left-footerTable.getBoundingClientRect().left)+"px","important");
+       const frame=map.querySelector(".hhh-map-wrap iframe");
+       const send=contact.querySelector("#ContactForm1_contact-form-submit");
+       if(frame&&send){
+         if(getComputedStyle(map.closest("td")).display!=="table-cell"){
+           frame.style.removeProperty("height");
+         }else{
+           const mapRect=frame.getBoundingClientRect(),sendRect=send.getBoundingClientRect();
+           const height=sendRect.bottom-mapRect.top;
+           if(mapRect.width>0&&sendRect.height>0&&height>0){
+             const nextHeight=height.toFixed(3)+"px";
+             if(frame.style.getPropertyValue("height")!==nextHeight)frame.style.setProperty("height",nextHeight,"important");
+           }
+         }
+       }
        return;
      }
      contact.style.setProperty("--hhh-detail-contact-width",(right-left)+"px");
@@ -622,7 +636,7 @@
    }
    align();requestAnimationFrame(align);window.addEventListener("resize",align,{passive:true});
    window.addEventListener("load",align,{once:true});
-   if("ResizeObserver" in window)new ResizeObserver(align).observe(reference);
+   if("ResizeObserver" in window){const observer=new ResizeObserver(align);observer.observe(reference);if(twoColumn)observer.observe(contact);}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
